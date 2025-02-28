@@ -42,7 +42,5 @@ Scalability & Maintainability:
 - The system must be scalable, allowing future features like video consultations, and booking system.
 - The backend must use a modular architecture for easy maintenance and updates.
 
-The backend APIs must be designed to support a future iOS version.
-The app should work on both phones and tablets, adapting UI accordingly.
 
 _Complete the information above and then enumerate your functional and non-functional requirements below. You can delete this line.__
