@@ -1,3 +1,87 @@
 <resources>
-    <string name="app_name">mob-dev-portfolio</string>
+    <string name="app_name">FindMyTrainer</string>
+    <string name="location_hint">Enter postcode</string>
+    <string name="required">Required</string>
+    <string name="distance_label">Search radius</string>
+    <string name="speciality_label">Speciality</string>
+    <string name="price_label">Price</string>
+    <string name="no_min">No min</string>
+    <string name="no_max">No max</string>
+
+    <string-array name="distance_spinner_items">
+        <item>National</item>
+        <item>2 miles</item>
+        <item>5 miles</item>
+        <item>10 miles</item>
+        <item>15 miles</item>
+        <item>30 miles</item>
+        <item>40 miles</item>
+        <item>50 miles</item>
+    </string-array>
+    <string-array name="speciality_spinner_items">
+        <item>Not selected</item>
+        <item>Body building</item>
+        <item>Weight loss</item>
+        <item>Senior Fitness</item>
+        <item>Nutritionist</item>
+        <item>Athletic</item>
+        <item>Performance</item>
+    </string-array>
+    <string-array name="max_price_spinner_items">
+        <item>No max</item>
+        <item>£10 p/h</item>
+        <item>£20 p/h</item>
+        <item>£30 p/h</item>
+        <item>£40 p/h</item>
+        <item>£50 p/h</item>
+        <item>£60 p/h</item>
+        <item>£70 p/h</item>
+        <item>£80 p/h</item>
+        <item>£90 p/h</item>
+        <item>£100 p/h</item>
+    </string-array>
+    <string-array name="min_price_spinner_items">
+        <item>No min</item>
+        <item>£10 p/h</item>
+        <item>£20 p/h</item>
+        <item>£30 p/h</item>
+        <item>£40 p/h</item>
+        <item>£50 p/h</item>
+        <item>£60 p/h</item>
+        <item>£70 p/h</item>
+        <item>£80 p/h</item>
+        <item>£90 p/h</item>
+        <item>£100 p/h</item>
+    </string-array>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="chat">Chat</string>
+    <string name="search">Search</string>
+    <string name="home">Home</string>
+    <string name="welcome_message">Welcome!</string>
+    <string name="welcome_message_1">Join a new growing platform to connect you to the best trainers in you area!</string>
+    <string name="welcome_button">Find your trainer</string>
+    <string name="title_activity_login">LoginActivity</string>
+    <string name="prompt_email">Email</string>
+    <string name="prompt_password">Password</string>
+    <string name="action_sign_in">Sign in or register</string>
+    <string name="action_sign_in_short">Sign in</string>
+    <string name="welcome">"Welcome !"</string>
+    <string name="invalid_username">Not a valid username</string>
+    <string name="invalid_password">Password must be >5 characters</string>
+    <string name="login_failed">"Login failed"</string>
+    <string name="email">Enter email</string>
+    <string name="password">Enter password</string>
+    <string name="sign_in">Sign in</string>
+    <string name="skip">Skip</string>
+    <string name="skip_message">For the examiner to use dummy user account</string>
+    <string name="client_credentials">For client account Email: client@client.com Password: user</string>
+    <string name="trainer_credentials">Trainer credentials Email: trainer@trainer.com Password: trainer</string>
+    <string name="trainer">Trainer</string>
+    <string name="client">Client</string>
+    <string name="sign_up">Sign up</string>
+    <string name="logout">Logout</string>
+    <string name="username">Enter Username</string>
+    <string name="confirm_password">Confirm Password*</string>
+    <string name="postcode">Enter postcode</string>
 </resources>
