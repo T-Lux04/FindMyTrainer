@@ -53,6 +53,18 @@
         <item>£90 p/h</item>
         <item>£100 p/h</item>
     </string-array>
+    <string-array name="price_list">
+        <item>£10 p/h</item>
+        <item>£20 p/h</item>
+        <item>£30 p/h</item>
+        <item>£40 p/h</item>
+        <item>£50 p/h</item>
+        <item>£60 p/h</item>
+        <item>£70 p/h</item>
+        <item>£80 p/h</item>
+        <item>£90 p/h</item>
+        <item>£100 p/h</item>
+    </string-array>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="chat">Chat</string>

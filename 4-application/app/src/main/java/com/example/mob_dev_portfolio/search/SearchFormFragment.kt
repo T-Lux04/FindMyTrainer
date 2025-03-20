@@ -57,7 +57,6 @@ class SearchFormFragment : Fragment() {
             return binding.root
         }
     private fun postcodeFocusListener(){
-        Log.d("Test", "This is a debug message")
         binding.locationInput.setOnFocusChangeListener{_, focused ->
             if(!focused){
                 binding.locationContainer.helperText = validPostcode()
