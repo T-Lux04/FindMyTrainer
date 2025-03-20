@@ -43,4 +43,14 @@ Scalability & Maintainability:
 - The backend must use a modular architecture for easy maintenance and updates.
 
 
-_Complete the information above and then enumerate your functional and non-functional requirements below. You can delete this line.__
+<!--
+Comments
+
+The FindMyTrainer app requirements are well defined, I really like the way you presented your app requirements and they can be easily converted into an app if given to another developer.
+How will you store trainer specialities in the database, will it be a drop-down list?
+Are the reviews visible only on the trainer’s profile? Or also in search and filtering?
+For the non-functional requirements performance and reliability, how will you make sure that performance and reliability requirements are met such as <500ms message delay?
+You also mentioned a cohesive design layout for UI. Please provide more detail on how you will define this, does it means having consistent colors, fonts and button styles? Also, how will you ensure making navigation intuitive and reducing the cognitive load?
+Also, how will you ensure scalability, to add features such as video consultation and booking system later on?
+
+-->
