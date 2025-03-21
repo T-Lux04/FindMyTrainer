@@ -52,12 +52,21 @@ class SigninActivity : AppCompatActivity() {
     }
 
     private fun navigateToHome(role: String) {
+        Log.d("AuthDebug", "Navigating to home with role: $role")
         val intent = when (role) {
             "Trainer" -> Intent(this, TrainerActivity::class.java)
             "client" -> Intent(this, MainActivity::class.java)
-            else -> return
+            else -> {
+                Log.d("RoleDebug", "Invalid role: $role")
+
+                return}
         }
-        startActivity(intent)
-        finish()
+        try {
+            startActivity(intent)
+            finish()
+        } catch (e: Exception) {
+            Log.e("AuthDebug", "Error starting activity: ${e.message}")
+            Toast.makeText(this, "Error starting activity", Toast.LENGTH_SHORT).show()
+        }
     }
 }

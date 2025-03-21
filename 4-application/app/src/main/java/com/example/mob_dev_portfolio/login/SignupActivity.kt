@@ -7,6 +7,7 @@ import android.os.Bundle
 import android.util.Log
 import android.util.Patterns
 import android.widget.ArrayAdapter
+import android.widget.RadioButton
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContentProviderCompat.requireContext
@@ -44,14 +45,20 @@ class SignupActivity : AppCompatActivity() {
         confirmPasswordFocusListener()
         usernameFocusListener()
 
-        // TODO(Fix onclickListener!!!!)
         binding.signupButton.setOnClickListener {
-            val email = binding.emailInput.toString().trim()
+            Log.d("SignUpDebug", "Signup button clicked!")
+            val email = binding.emailInput.text.toString().trim()
             val password = binding.passwordInput.text.toString().trim()
             val username = binding.username.text.toString().trim()
             val  specialty = binding.specialtySpinner.selectedItem.toString()
-            val role = binding.radioGroupRole.checkedRadioButtonId.toString()
-            val price = binding.pricePerHour.selectedItem.toString()
+            val selectedRoleId = binding.radioGroupRole.checkedRadioButtonId
+            val role = if (selectedRoleId != -1) {
+                val selectedRadioButton = findViewById<RadioButton>(selectedRoleId)
+                selectedRadioButton.text.toString()
+            } else {
+                "No Role Selected"  // Default message if no role is selected
+            }
+            val price = binding.pricePerHour.selectedItem.toString().replace("[^0-9]".toRegex(), "")
             val postcode = binding.postcode.text.toString()
 
             if(binding.emailContainer.helperText != null){
@@ -70,7 +77,7 @@ class SignupActivity : AppCompatActivity() {
         }
     }
     //sign up functionality with firebase auth
-    fun signUpUser(email: String, password: String, username: String, specialty: String, role: String, price: String, postcode: String ){
+    private fun signUpUser(email: String, password: String, username: String, specialty: String, role: String, price: String, postcode: String ){
         auth.createUserWithEmailAndPassword(email, password)
             .addOnCompleteListener(this) { task ->
                 if (task.isSuccessful) {
@@ -79,15 +86,17 @@ class SignupActivity : AppCompatActivity() {
                         "username" to username,
                         "specialty" to specialty,
                         "role" to role,
-                        "price" to price.toLong(),
+                        "price" to price.toLongOrNull(),
                         "postcode" to postcode
                     )
                     db.collection("users").document(userId).set(user)
                         .addOnSuccessListener {
+                            Log.d("InsertDataDebug", "Success to add")
                             Toast.makeText(this, "Account created successfully!", Toast.LENGTH_SHORT).show()
                             finish() // Close the signup screen
                         }
                         .addOnFailureListener { e ->
+                            Log.d("InsertDataDebug", "Failed to add")
                             Toast.makeText(this, "Failed to save user data: ${e.localizedMessage}", Toast.LENGTH_SHORT).show()
                         }
                 }else {

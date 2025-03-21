@@ -22,6 +22,9 @@
             android:name=".search.ListTrainersActivity"
             android:exported="false" />
         <activity
+            android:name=".TrainerActivity"
+            android:exported="false" />
+        <activity
             android:name=".MainActivity"
             android:exported="true">
         </activity>

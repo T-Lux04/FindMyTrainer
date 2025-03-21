@@ -1,4 +1,59 @@
 package com.example.mob_dev_portfolio
 
-class TrainerActivity {
+import AuthHelper
+import android.os.Bundle
+import androidx.appcompat.app.AppCompatActivity
+import androidx.fragment.app.Fragment
+import com.example.mob_dev_portfolio.databinding.ActivityMainBinding
+import com.example.mob_dev_portfolio.databinding.ActivityTrainerBinding
+import com.example.mob_dev_portfolio.home.HomeFragment
+import com.example.mob_dev_portfolio.search.SearchFormFragment
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
+
+class TrainerActivity : AppCompatActivity() {
+    private lateinit var binding: ActivityTrainerBinding
+    private lateinit var authHelper: AuthHelper
+    private val auth: FirebaseAuth by lazy { FirebaseAuth.getInstance() }
+    private val db: FirebaseFirestore by lazy { FirebaseFirestore.getInstance() }
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivityTrainerBinding.inflate(layoutInflater)
+        val view = binding.root
+        setContentView(view)
+
+        authHelper = AuthHelper(auth, db)
+
+        // Set up BottomNavigationView
+        binding.bottomNavigation.setOnItemSelectedListener { item ->
+            when (item.itemId) {
+                R.id.nav_home -> {
+                    setFragment(HomeFragment())
+                    true
+                }
+
+                R.id.nav_chat -> {
+                    setFragment(ChatFragment())
+                    true
+                }
+                R.id.nav_logout ->{
+                    authHelper.logout(this)
+                    true
+                }
+
+                else -> false
+            }
+        }
+
+        // Set default fragment
+        if (savedInstanceState == null) {
+            binding.bottomNavigation.selectedItemId = R.id.nav_home
+        }
+    }
+
+    private fun setFragment(fragment: Fragment) {
+        supportFragmentManager.beginTransaction()
+            .replace(binding.fragmentContainerView.id, fragment)
+            .commit()
+    }
 }
