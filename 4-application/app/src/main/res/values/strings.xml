@@ -21,8 +21,8 @@
     <string-array name="speciality_spinner_items">
         <item>Not selected</item>
         <item>Body building</item>
-        <item>Weight loss</item>
-        <item>Senior Fitness</item>
+        <item>Weightloss</item>
+        <item>Senior</item>
         <item>Nutritionist</item>
         <item>Athletic</item>
         <item>Performance</item>
@@ -96,4 +96,7 @@
     <string name="username">Enter Username</string>
     <string name="confirm_password">Confirm Password*</string>
     <string name="postcode">Enter postcode</string>
+    <string name="profile_pic">Profile Pic</string>
+    <string name="saved_trainers_not_found">Saved Trainers Not Found</string>
+    <string name="trainers_not_found">Trainers Not Found</string>
 </resources>

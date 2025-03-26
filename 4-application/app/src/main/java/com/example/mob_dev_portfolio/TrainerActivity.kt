@@ -32,10 +32,6 @@ class TrainerActivity : AppCompatActivity() {
                     true
                 }
 
-                R.id.nav_chat -> {
-                    setFragment(ChatFragment())
-                    true
-                }
                 R.id.nav_logout ->{
                     authHelper.logout(this)
                     true

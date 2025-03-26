@@ -10,4 +10,5 @@
     <color name="background_start">#FF03DAC5</color>
     <color name="background_end">#013F70</color>
     <color name="icon_color">#FF000000</color>
+    <color name="blue">#1976D2</color> <!-- Change to match your brand -->
 </resources>

@@ -1,21 +1,149 @@
 package com.example.mob_dev_portfolio.search
 
+import TrainerPreferences
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
+import android.util.Log
+import android.view.LayoutInflater
+import android.view.View
+import android.widget.ArrayAdapter
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.mob_dev_portfolio.R
 import com.example.mob_dev_portfolio.databinding.ActivityListTrainersBinding
+import com.example.mob_dev_portfolio.databinding.FilterPopupBinding
+import com.google.firebase.firestore.FirebaseFirestore
+import kotlinx.coroutines.launch
 
 class ListTrainersActivity : AppCompatActivity() {
     private lateinit var binding: ActivityListTrainersBinding
+    private lateinit var trainerAdapter: TrainerAdapter
+    private val trainerRepository = TrainerRepository()
+    private lateinit var trainerPreferences: TrainerPreferences
+    private val trainersList = mutableListOf<Trainer>()
+    private val filteredList = mutableListOf<Trainer>()
+    private var savedTrainers = setOf<String>()
+    private val db = FirebaseFirestore.getInstance()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityListTrainersBinding.inflate(layoutInflater)
-        val view = binding.root
-        setContentView(view)
+        setContentView(binding.root)
 
-        binding.locationText.text = intent.extras?.getString("postcode")
-        binding.distanceText.text = intent.extras?.getString("distance")
+        Log.d("Debug", "Activity reached")
+
+        // Initialize DataStore
+        trainerPreferences = TrainerPreferences(this)
+        // Fetch trainers from Firebase
+        fetchTrainers()
+        // Setup RecyclerView
+        binding.recyclerViewTrainers.layoutManager = LinearLayoutManager(this)
+        trainerAdapter = TrainerAdapter(filteredList, savedTrainers, trainerPreferences)
+        binding.recyclerViewTrainers.adapter = trainerAdapter
+
+        // Observe saved trainers from DataStore
+        lifecycleScope.launch {
+            trainerPreferences.savedTrainers.collect { saved ->
+                savedTrainers = saved
+                trainerAdapter.updateSavedTrainers(savedTrainers)
+            }
+        }
+
+
+
+        // Set filter button click listener
+        binding.filterButton.setOnClickListener { showFilterPopup() }
+    }
+
+    private fun showFilterPopup() {
+        val dialogBuilder = AlertDialog.Builder(this)
+        val filterBinding = FilterPopupBinding.inflate(LayoutInflater.from(this))
+        dialogBuilder.setView(filterBinding.root)
+        val alertDialog = dialogBuilder.create()
+        alertDialog.show()
+
+        // Prepare the adapters for the spinners
+        val distanceItems = resources.getStringArray(R.array.distance_spinner_items).toList()
+        val specialityItems = resources.getStringArray(R.array.speciality_spinner_items).toList()
+        val maxPriceItems = resources.getStringArray(R.array.max_price_spinner_items).toList()
+        val minPriceItems = resources.getStringArray(R.array.min_price_spinner_items).toList()
+
+        val distanceAdapter =
+            ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, distanceItems)
+        val specialityAdapter =
+            ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, specialityItems)
+        val maxPriceAdapter =
+            ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, maxPriceItems)
+        val minPriceAdapter =
+            ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, minPriceItems)
+
+        // Set adapters to the spinners
+        filterBinding.distanceSpinner.adapter = distanceAdapter
+        filterBinding.specialitySpinner.adapter = specialityAdapter
+        filterBinding.maxPriceSpinner.adapter = maxPriceAdapter
+        filterBinding.minPriceSpinner.adapter = minPriceAdapter
+
+        filterBinding.submitSearchFilter.setOnClickListener {
+            applyFilters(
+                location = filterBinding.locationInput.text.toString(),
+                distance = filterBinding.distanceSpinner.selectedItem.toString(),
+                speciality = filterBinding.specialitySpinner.selectedItem.toString(),
+                minPrice = filterBinding.minPriceSpinner.selectedItem.toString().replace("[^0-9]".toRegex(), ""),
+                maxPrice = filterBinding.maxPriceSpinner.selectedItem.toString().replace("[^0-9]".toRegex(), "")
+            )
+            alertDialog.dismiss()
+        }
+    }
+
+    private fun applyFilters(location: String = "", distance: String, speciality: String, minPrice: String, maxPrice: String) {
+        filteredList.clear()
+        filteredList.addAll(trainersList)
+
+        if (location.isNotEmpty()) {
+            filteredList.retainAll { it.location.contains(location, ignoreCase = true) }
+        }
+
+        if (distance != "National") {
+            val maxDistance = distance.replace(" km", "").toIntOrNull() ?: Int.MAX_VALUE
+            filteredList.removeAll { it.distance > maxDistance }
+        }
+
+        if (speciality != "Not selected") {
+            filteredList.removeAll { !it.specialty.equals(speciality, ignoreCase = true) }
+        }
+
+        if (minPrice != "No min") {
+            val min = minPrice.toIntOrNull() ?: 0
+            filteredList.removeAll { it.pricePerHour < min }
+        }
+
+        if (maxPrice != "No max") {
+            val max = maxPrice.toIntOrNull() ?: Int.MAX_VALUE
+            filteredList.removeAll { it.pricePerHour > max }
+        }
+        runOnUiThread {
+            if (filteredList.isEmpty()) {
+                binding.recyclerViewTrainers.visibility = View.GONE
+                binding.emptyMessage.visibility = View.VISIBLE
+            } else {
+                binding.recyclerViewTrainers.visibility = View.VISIBLE
+                binding.emptyMessage.visibility = View.GONE
+            }
+
+            trainerAdapter.notifyDataSetChanged()
+        }
+    }
+
+    private fun fetchTrainers() {
+        // Fetch trainers asynchronously using coroutine
+        lifecycleScope.launch {
+            val trainers = trainerRepository.fetchTrainers()
+            trainersList.clear()
+            trainersList.addAll(trainers)
+            filteredList.clear()
+            filteredList.addAll(trainers)
+            trainerAdapter.notifyDataSetChanged()
+        }
     }
 }

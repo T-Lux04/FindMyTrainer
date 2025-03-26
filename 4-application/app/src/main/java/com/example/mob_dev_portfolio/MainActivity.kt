@@ -6,6 +6,7 @@ import android.os.Bundle
 import androidx.fragment.app.Fragment
 import com.example.mob_dev_portfolio.databinding.ActivityMainBinding
 import com.example.mob_dev_portfolio.home.HomeFragment
+import com.example.mob_dev_portfolio.savedTrainers.SavedTrainersFragment
 import com.example.mob_dev_portfolio.search.SearchFormFragment
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
@@ -38,7 +39,7 @@ class MainActivity : AppCompatActivity() {
                 }
 
                 R.id.nav_chat -> {
-                    setFragment(ChatFragment())
+                    setFragment(SavedTrainersFragment())
                     true
                 }
                 R.id.nav_logout ->{
