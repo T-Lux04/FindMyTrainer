@@ -1,5 +1,6 @@
 package com.example.mob_dev_portfolio.search
 
+import android.util.Log
 import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.tasks.await
 
@@ -23,6 +24,7 @@ class TrainerRepository {
             trainersList
         } catch (e: Exception) {
             // Handle the error if the fetch fails
+            Log.e("TrainerRepository", "Error fetching trainers: ${e.message}", e)
             emptyList<Trainer>()
         }
     }

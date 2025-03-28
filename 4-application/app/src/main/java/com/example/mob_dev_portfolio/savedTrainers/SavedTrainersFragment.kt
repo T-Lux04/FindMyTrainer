@@ -30,10 +30,11 @@ class SavedTrainersFragment : Fragment() {
     ): View {
         binding = FragmentSavedTrainersBinding.inflate(inflater, container, false)
         trainerPreferences = TrainerPreferences(requireContext())
+        val location = ""
 
         // Setup RecyclerView
         binding.recyclerViewTrainers.layoutManager = LinearLayoutManager(requireContext())
-        trainerAdapter = TrainerAdapter(savedTrainersList, savedTrainers, trainerPreferences)
+        trainerAdapter = TrainerAdapter(savedTrainersList, savedTrainers, trainerPreferences, location)
         binding.recyclerViewTrainers.adapter = trainerAdapter
 
         // Fetch all trainers (or pass them from another fragment)

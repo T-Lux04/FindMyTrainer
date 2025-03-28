@@ -33,6 +33,10 @@
         <activity
             android:name=".login.SignupActivity"
             android:exported="true"/>
+
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="AIzaSyBCd2SoL-EqDDeRSKkQ7_EZ7N-3g1G6X2k"/>
     </application>
 
 </manifest>

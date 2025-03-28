@@ -10,13 +10,18 @@
 
     <string-array name="distance_spinner_items">
         <item>National</item>
-        <item>2 miles</item>
-        <item>5 miles</item>
-        <item>10 miles</item>
-        <item>15 miles</item>
-        <item>30 miles</item>
-        <item>40 miles</item>
-        <item>50 miles</item>
+        <item>2 km</item>
+        <item>5 km</item>
+        <item>10 km</item>
+        <item>15 km</item>
+        <item>30 km</item>
+        <item>40 km</item>
+        <item>50 km</item>
+        <item>60 km</item>
+        <item>70 km</item>
+        <item>80 km</item>
+        <item>90 km</item>
+        <item>100 km</item>
     </string-array>
     <string-array name="speciality_spinner_items">
         <item>Not selected</item>
@@ -99,4 +104,7 @@
     <string name="profile_pic">Profile Pic</string>
     <string name="saved_trainers_not_found">Saved Trainers Not Found</string>
     <string name="trainers_not_found">Trainers Not Found</string>
+    <string name="distance_unavailable">Distance Unavailable</string>
+    <string name="hour">£%1$d/hour</string>
+    <string name="km_away">%1$s km away</string>
 </resources>

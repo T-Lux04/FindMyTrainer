@@ -85,7 +85,7 @@ class SignupActivity : AppCompatActivity() {
                     val user = hashMapOf(
                         "username" to username,
                         "specialty" to specialty,
-                        "role" to role,
+                        "role" to role.lowercase(),
                         "price" to price.toLongOrNull(),
                         "postcode" to postcode
                     )

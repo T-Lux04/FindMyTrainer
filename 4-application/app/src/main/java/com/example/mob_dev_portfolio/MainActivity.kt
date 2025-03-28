@@ -1,6 +1,7 @@
 package com.example.mob_dev_portfolio
 
 import AuthHelper
+import KeystoreHelper
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import androidx.fragment.app.Fragment
@@ -25,6 +26,11 @@ class MainActivity : AppCompatActivity() {
 
         authHelper = AuthHelper(auth, db)
 
+        val apiUrl = KeystoreHelper.retrieveApiKey(this)
+        if (apiUrl == null) {
+            KeystoreHelper.storeApiKey(this, "AIzaSyBCd2SoL-EqDDeRSKkQ7_EZ7N-3g1G6X2k")
+        }
+
         // Set up BottomNavigationView
         binding.bottomNavigation.setOnItemSelectedListener { item ->
             when (item.itemId) {
@@ -38,7 +44,7 @@ class MainActivity : AppCompatActivity() {
                     true
                 }
 
-                R.id.nav_chat -> {
+                R.id.nav_saved -> {
                     setFragment(SavedTrainersFragment())
                     true
                 }
@@ -56,7 +62,7 @@ class MainActivity : AppCompatActivity() {
             binding.bottomNavigation.selectedItemId = R.id.nav_home
         }
     }
-
+    // Set Fragment
     private fun setFragment(fragment: Fragment) {
         supportFragmentManager.beginTransaction()
             .replace(binding.fragmentContainerView.id, fragment)

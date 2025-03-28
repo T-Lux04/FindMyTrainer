@@ -2,11 +2,16 @@ package com.example.mob_dev_portfolio.search
 
 import TrainerPreferences
 import android.content.Intent
+import android.provider.Settings.Global.getString
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.core.content.ContentProviderCompat.requireContext
 import androidx.recyclerview.widget.RecyclerView
+import com.example.mob_dev_portfolio.BuildConfig
 import com.example.mob_dev_portfolio.R
 import com.example.mob_dev_portfolio.databinding.ListItemTrainerBinding
+import com.example.mob_dev_portfolio.utils.MapsRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -15,7 +20,8 @@ import kotlinx.coroutines.withContext
 class TrainerAdapter(
     private val trainers: List<Trainer>,
     private var savedTrainers: Set<String>,
-    private val trainerPreferences: TrainerPreferences
+    private val trainerPreferences: TrainerPreferences,
+    private val clientPostcode: String
 ) : RecyclerView.Adapter<TrainerAdapter.TrainerViewHolder>() {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): TrainerViewHolder {
@@ -46,9 +52,12 @@ class TrainerAdapter(
     ) : RecyclerView.ViewHolder(binding.root) {
 
         fun bind(trainer: Trainer, isSaved: Boolean) {
+            val context = itemView.context
             binding.txtName.text = trainer.name
             binding.txtSpecialties.text = trainer.specialty
-            binding.txtPrice.text = "£${trainer.pricePerHour}/hour"
+            binding.txtPrice.text = context.getString(R.string.hour, trainer.pricePerHour)
+            binding.txtDistance.text = context.getString(R.string.km_away, trainer.distance.toString())
+            Log.d("LocDebugTLss", "${trainer.distance}")
 
             // Set heart icon based on saved state
             binding.saveButton.setImageResource(
@@ -76,6 +85,7 @@ class TrainerAdapter(
                     }
                 }
             }
+
         }
     }
 }

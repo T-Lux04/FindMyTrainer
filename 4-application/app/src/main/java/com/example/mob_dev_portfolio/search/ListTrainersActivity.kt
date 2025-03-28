@@ -1,5 +1,6 @@
 package com.example.mob_dev_portfolio.search
 
+import KeystoreHelper
 import TrainerPreferences
 import android.os.Bundle
 import android.util.Log
@@ -13,6 +14,8 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.mob_dev_portfolio.R
 import com.example.mob_dev_portfolio.databinding.ActivityListTrainersBinding
 import com.example.mob_dev_portfolio.databinding.FilterPopupBinding
+import com.example.mob_dev_portfolio.utils.MapsRepository
+import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.launch
 
@@ -24,22 +27,30 @@ class ListTrainersActivity : AppCompatActivity() {
     private val trainersList = mutableListOf<Trainer>()
     private val filteredList = mutableListOf<Trainer>()
     private var savedTrainers = setOf<String>()
+
     private val db = FirebaseFirestore.getInstance()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityListTrainersBinding.inflate(layoutInflater)
         setContentView(binding.root)
-
-        Log.d("Debug", "Activity reached")
+        val location = intent.getStringExtra("postcode")
+        Log.d("Debug", "${location.toString()}")
 
         // Initialize DataStore
         trainerPreferences = TrainerPreferences(this)
         // Fetch trainers from Firebase
-        fetchTrainers()
+        val user = FirebaseAuth.getInstance().currentUser
+        if (user != null) {
+            fetchTrainers()
+        } else {
+            Log.e("TrainerRepository", "User is not authenticated")
+        }
         // Setup RecyclerView
         binding.recyclerViewTrainers.layoutManager = LinearLayoutManager(this)
-        trainerAdapter = TrainerAdapter(filteredList, savedTrainers, trainerPreferences)
+        trainerAdapter = TrainerAdapter(filteredList, savedTrainers, trainerPreferences,
+            location.toString()
+        )
         binding.recyclerViewTrainers.adapter = trainerAdapter
 
         // Observe saved trainers from DataStore
@@ -87,7 +98,7 @@ class ListTrainersActivity : AppCompatActivity() {
         filterBinding.submitSearchFilter.setOnClickListener {
             applyFilters(
                 location = filterBinding.locationInput.text.toString(),
-                distance = filterBinding.distanceSpinner.selectedItem.toString(),
+                distance = filterBinding.distanceSpinner.selectedItem.toString().replace("[^0-9]".toRegex(), ""),
                 speciality = filterBinding.specialitySpinner.selectedItem.toString(),
                 minPrice = filterBinding.minPriceSpinner.selectedItem.toString().replace("[^0-9]".toRegex(), ""),
                 maxPrice = filterBinding.maxPriceSpinner.selectedItem.toString().replace("[^0-9]".toRegex(), "")
@@ -99,13 +110,16 @@ class ListTrainersActivity : AppCompatActivity() {
     private fun applyFilters(location: String = "", distance: String, speciality: String, minPrice: String, maxPrice: String) {
         filteredList.clear()
         filteredList.addAll(trainersList)
+        Log.d("distance", "$distance")
+        Log.d("distance1", "$filteredList")
+
 
         if (location.isNotEmpty()) {
             filteredList.retainAll { it.location.contains(location, ignoreCase = true) }
         }
 
         if (distance != "National") {
-            val maxDistance = distance.replace(" km", "").toIntOrNull() ?: Int.MAX_VALUE
+            val maxDistance = distance.toIntOrNull() ?: Int.MAX_VALUE
             filteredList.removeAll { it.distance > maxDistance }
         }
 
@@ -141,6 +155,17 @@ class ListTrainersActivity : AppCompatActivity() {
             val trainers = trainerRepository.fetchTrainers()
             trainersList.clear()
             trainersList.addAll(trainers)
+            val apiKey = KeystoreHelper.retrieveApiKey(this@ListTrainersActivity) ?: ""
+            Log.d("API_Test", "$apiKey")
+            val clientPostcode = intent.getStringExtra("postcode") ?: ""
+
+            // Compute distances for each trainer before filtering
+            trainersList.forEach { trainer ->
+                val distanceStr = MapsRepository.getDistanceBetweenPostcodes(clientPostcode, trainer.location, apiKey) ?: "9999 km"
+                Log.d("dis", "$distanceStr")
+
+                trainer.distance = distanceStr.replace("[^0-9.]".toRegex(), "").toDoubleOrNull() ?: Double.MAX_VALUE
+            }
             filteredList.clear()
             filteredList.addAll(trainers)
             trainerAdapter.notifyDataSetChanged()

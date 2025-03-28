@@ -85,7 +85,6 @@
             android:layout_height="wrap_content"
             android:layout_alignEnd="@id/txtRating"
             android:layout_below="@id/txtRating"
-            android:text="5 km away"
             android:textSize="12sp"
             android:textColor="@color/black" />
         <ImageView
