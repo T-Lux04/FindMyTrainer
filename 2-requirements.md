@@ -43,4 +43,10 @@ Scalability & Maintainability:
 - The backend must use a modular architecture for easy maintenance and updates.
 
 
-_Complete the information above and then enumerate your functional and non-functional requirements below. You can delete this line.__
+The FindMyTrainer app presents a well-structured set of functional and non-functional requirements that align effectively with its goal of simplifying trainer-client connections. 
+The functional requirements ensure a seamless user experience by incorporating secure authentication, comprehensive trainer profiles, intuitive search and filtering options, real-time messaging, and a transparent rating system. These features provide users with the necessary tools to find and communicate with trainers efficiently. 
+Additionally, the non-functional requirements emphasise performance, usability, and scalability, ensuring that the app remains fast, reliable, and adaptable for future enhancements. 
+The inclusion of real-time chat with minimal latency, quick search responses, and an accessible design greatly contributes to user satisfaction. Which accessibility standard you will use?
+Furthermore, the modular backend architecture supports maintainability and future growth. Which modular architecture you will use?
+Overall, the requirements demonstrate a thoughtful approach to both user needs and technical feasibility, setting a strong foundation for a successful and scalable platform. WellDone!
+
