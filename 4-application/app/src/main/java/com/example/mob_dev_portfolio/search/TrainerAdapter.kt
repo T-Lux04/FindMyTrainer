@@ -56,7 +56,11 @@ class TrainerAdapter(
             binding.txtName.text = trainer.name
             binding.txtSpecialties.text = trainer.specialty
             binding.txtPrice.text = context.getString(R.string.hour, trainer.pricePerHour)
-            binding.txtDistance.text = context.getString(R.string.km_away, trainer.distance.toString())
+            if(trainer.distance == -1.0){
+                binding.txtDistance.text = ""
+            }else {
+                binding.txtDistance.text = context.getString(R.string.km_away, trainer.distance.toString())
+            }
             Log.d("LocDebugTLss", "${trainer.distance}")
 
             // Set heart icon based on saved state

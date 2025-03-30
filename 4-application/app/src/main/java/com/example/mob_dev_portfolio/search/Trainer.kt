@@ -10,7 +10,7 @@ data class Trainer(
     val name: String = "",
     val location: String = "",
     val specialty: String = "",
-    var distance: Double = Double.MAX_VALUE,
+    var distance: Double = -1.0,
     val pricePerHour: Int = 0,
     val profileImage: String = ""
     ) : Parcelable
