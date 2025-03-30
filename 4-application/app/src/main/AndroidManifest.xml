@@ -24,7 +24,7 @@
         <activity
             android:name=".TrainerActivity"
             android:exported="false" />
-        <activity android:name=".search.TrainerCredentialsActivity"
+        <activity android:name=".trainerProfile.TrainerCredentialsActivity"
             android:exported="false"/>
         <activity
             android:name=".MainActivity"

@@ -10,9 +10,12 @@ data class Trainer(
     val name: String = "",
     val location: String = "",
     val specialty: String = "",
+    val imageUrls: List<String>,
     var distance: Double = -1.0,
     val pricePerHour: Int = 0,
-    val profileImage: String = ""
+    val profileImage: String = "",
+    val email: String = "",
+    val bio: String = ""
     ) : Parcelable
     {
         companion object {
@@ -23,7 +26,10 @@ data class Trainer(
                     specialty = doc.getString("specialty") ?: "",
                     location = doc.getString("postcode") ?: "",
                     pricePerHour = (doc.getLong("price") as? Number)?.toInt() ?: 0,
-                    profileImage = doc.getString("profileImage") ?: ""
+                    profileImage = doc.getString("profileImage") ?: "",
+                    imageUrls = (doc.get("imageUrls") as? List<*>)?.filterIsInstance<String>() ?: emptyList(),
+                    email = doc.getString("email") ?: "",
+                    bio = doc.getString("bio") ?: ""
                 )
             }
         }

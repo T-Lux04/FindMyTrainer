@@ -28,8 +28,6 @@ class ListTrainersActivity : AppCompatActivity() {
     private val filteredList = mutableListOf<Trainer>()
     private var savedTrainers = setOf<String>()
 
-    private val db = FirebaseFirestore.getInstance()
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityListTrainersBinding.inflate(layoutInflater)

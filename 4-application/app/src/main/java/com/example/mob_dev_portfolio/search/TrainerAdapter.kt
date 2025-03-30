@@ -2,16 +2,14 @@ package com.example.mob_dev_portfolio.search
 
 import TrainerPreferences
 import android.content.Intent
-import android.provider.Settings.Global.getString
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import androidx.core.content.ContentProviderCompat.requireContext
 import androidx.recyclerview.widget.RecyclerView
-import com.example.mob_dev_portfolio.BuildConfig
+import com.bumptech.glide.Glide
 import com.example.mob_dev_portfolio.R
 import com.example.mob_dev_portfolio.databinding.ListItemTrainerBinding
-import com.example.mob_dev_portfolio.utils.MapsRepository
+import com.example.mob_dev_portfolio.trainerProfile.TrainerCredentialsActivity
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -40,19 +38,30 @@ class TrainerAdapter(
     // Update savedTrainers list and refresh UI when DataStore changes
     fun updateSavedTrainers(newSavedTrainers: Set<String>) {
         savedTrainers = newSavedTrainers
-
         // Ensure this is done on the main thread
         CoroutineScope(Dispatchers.Main).launch {
             notifyDataSetChanged() // Refresh the entire list
         }
     }
-
     inner class TrainerViewHolder(
         private val binding: ListItemTrainerBinding
     ) : RecyclerView.ViewHolder(binding.root) {
-
         fun bind(trainer: Trainer, isSaved: Boolean) {
             val context = itemView.context
+
+            // Ensure the image is cleared first
+            Glide.with(binding.imgProfile.context)
+                .clear(binding.imgProfile)
+
+            if(trainer.profileImage.isNotEmpty()){
+                Glide.with(binding.imgProfile.context)
+                    .load(trainer.profileImage)
+                    .circleCrop()// URL or path of the image
+                    .into(binding.imgProfile)
+            }else{
+                binding.imgProfile.setImageResource(R.drawable.placeholder)
+            }
+
             binding.txtName.text = trainer.name
             binding.txtSpecialties.text = trainer.specialty
             binding.txtPrice.text = context.getString(R.string.hour, trainer.pricePerHour)
@@ -89,7 +98,6 @@ class TrainerAdapter(
                     }
                 }
             }
-
         }
     }
 }

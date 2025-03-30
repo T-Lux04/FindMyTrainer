@@ -107,4 +107,7 @@
     <string name="distance_unavailable">Distance Unavailable</string>
     <string name="hour">£%1$d/hour</string>
     <string name="km_away">%1$s km away</string>
+    <string name="gallery_item">Gallery Item</string>
+    <string name="price_per_hour">Price per hour: £%d</string>
+    <string name="certified_specialist_in">Certified specialist: %s</string>
 </resources>
