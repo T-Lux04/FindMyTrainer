@@ -10,5 +10,17 @@
     <color name="background_start">#FF03DAC5</color>
     <color name="background_end">#013F70</color>
     <color name="icon_color">#FF000000</color>
-    <color name="blue">#1976D2</color> <!-- Change to match your brand -->
+    <color name="blue">#007AFF</color>
+    <color name="dBlue">#005EC2</color>
+    <color name="Gray">#6D6D6D</color> <!-- Change to match your brand -->
+    <color name="dGray">#4A4A4A</color> <!-- Change to match your brand -->
+    <color name="pBlue">#0A84FF</color>
+    <color name="dpBlue">#007AFF</color>
+    <color name="lGray">#F5F5F5</color>
+    <color name="dbg">#121212</color>
+    <color name="dcs">#1E1E1E</color>
+    <color name="sGray">#A1A1A1</color> <!-- Change to match your brand -->
+    <color name="gold">#FFD700</color> <!-- Bright gold -->
+    <color name="light_gold">#FFECB3</color> <!-- Lighter gold for secondary progress -->
+    <color name="dark_grey">#505050</color> <!-- Dark grey for unfilled stars -->
 </resources>

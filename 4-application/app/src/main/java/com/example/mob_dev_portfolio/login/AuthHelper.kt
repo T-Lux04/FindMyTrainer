@@ -1,3 +1,4 @@
+import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
@@ -55,8 +56,10 @@ class AuthHelper(private val auth: FirebaseAuth, private val db: FirebaseFiresto
     fun logout(context: Context) {
         auth.signOut()  // Sign out from Firebase
         val intent = Intent(context, SigninActivity::class.java)  // Use context passed as parameter
-        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
         context.startActivity(intent)  // Use context to start the activity
+
+        (context as? Activity)?.finish()  // Ensure the current activity is closed
     }
 
 }

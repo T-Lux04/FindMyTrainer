@@ -20,7 +20,7 @@ class SavedTrainersFragment : Fragment() {
     private lateinit var binding: FragmentSavedTrainersBinding
     private lateinit var trainerPreferences: TrainerPreferences
     private lateinit var trainerAdapter: TrainerAdapter
-    private val trainerRepository = TrainerRepository()
+    private lateinit var trainerRepository: TrainerRepository
     private var allTrainers = mutableListOf<Trainer>()
     private val savedTrainersList = mutableListOf<Trainer>()
     private var savedTrainers = setOf<String>()  // Set of saved trainer names
@@ -30,6 +30,8 @@ class SavedTrainersFragment : Fragment() {
     ): View {
         binding = FragmentSavedTrainersBinding.inflate(inflater, container, false)
         trainerPreferences = TrainerPreferences(requireContext())
+        trainerRepository = TrainerRepository(requireContext())
+
         val location = ""
 
         // Setup RecyclerView

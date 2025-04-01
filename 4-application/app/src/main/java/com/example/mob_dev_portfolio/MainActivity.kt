@@ -1,20 +1,27 @@
 package com.example.mob_dev_portfolio
 
 import AuthHelper
+import BackupTrainerPreferences
 import KeystoreHelper
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.util.Log
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
+import backupDataStore
 import com.example.mob_dev_portfolio.databinding.ActivityMainBinding
 import com.example.mob_dev_portfolio.home.HomeFragment
 import com.example.mob_dev_portfolio.savedTrainers.SavedTrainersFragment
 import com.example.mob_dev_portfolio.search.SearchFormFragment
+import com.example.mob_dev_portfolio.search.Trainer  // Make sure you're using the correct Trainer class
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
+import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private lateinit var authHelper: AuthHelper
+    private lateinit var backupTrainerPreferences: BackupTrainerPreferences
     private val auth: FirebaseAuth by lazy { FirebaseAuth.getInstance() }
     private val db: FirebaseFirestore by lazy { FirebaseFirestore.getInstance() }  // Make sure db is initialized
 
@@ -30,6 +37,10 @@ class MainActivity : AppCompatActivity() {
         if (apiUrl == null) {
             KeystoreHelper.storeApiKey(this, "AIzaSyBCd2SoL-EqDDeRSKkQ7_EZ7N-3g1G6X2k")
         }
+
+        //Adding backup data
+        backupTrainerPreferences = BackupTrainerPreferences(applicationContext)
+        initialiseBackupData()
 
         // Set up BottomNavigationView
         binding.bottomNavigation.setOnItemSelectedListener { item ->
@@ -67,6 +78,57 @@ class MainActivity : AppCompatActivity() {
         supportFragmentManager.beginTransaction()
             .replace(binding.fragmentContainerView.id, fragment)
             .commit()
+    }
+    private fun initialiseBackupData(){
+        lifecycleScope.launch{
+            val trainers = listOf(
+                Trainer(
+                    id = "1",
+                    name = "John Doe",
+                    location = "BN457AW",
+                    bio = "Certified trainer with expertise in functional fitness and injury prevention. Helping clients build strength, flexibility, and confidence—one rep at a time.",
+                    specialty = "Body building",
+                    imageUrls = listOf("https://th.bing.com/th/id/OIP.KKP8cNeyXOQ-je3r00hsEwAAAA?w=375&h=250&rs=1&pid=ImgDetMain",
+                        "https://www.quickread.co.za/wp-content/uploads/2019/02/fitness-coach-1.png",
+                        "https://th.bing.com/th/id/OIP.nNvh_OHNln4-CySwQDQDzwHaDt?rs=1&pid=ImgDetMain"),
+                    pricePerHour = 60,
+                    profileImage = "https://img.freepik.com/premium-photo/portrait-smiling-muscle-man-personal-trainer_366165-4519.jpg",
+                    email = "trainer5@trainer.com"
+                ),
+                Trainer(
+                    id = "2",
+                    name = "Jane Smith",
+                    location = "RG422PR",
+                    bio = "Certified personal trainer with a passion for helping individuals achieve their fitness goals. Specializing in strength training, weight loss, and body transformation.",
+                    specialty = "Senior",
+                    imageUrls = listOf("https://www.exercise.com/blog/wp-content/uploads/2017/08/personal-trainer-motivates-client-doing-push-ups_73589162-1600x1600.jpg",
+                        "https://www.skinny2fit.com/wp-content/uploads/2018/10/What-is-Their-Area-of-Expertise.jpg",
+                        "https://shinli-art.com/wp-content/uploads/2022/03/Personal-trainer.jpg"),
+                    pricePerHour = 40,
+                    profileImage = "https://thumbs.dreamstime.com/b/personal-trainer-gym-portrait-man-healthy-lifestyle-fitness-motivation-strong-guy-mexico-confident-mexican-coach-261185416.jpg",
+                    email = "trainer@trainer.com"
+                ),
+                Trainer(
+                    id = "3",
+                    name = "Bob2",
+                    location = "DD76DN",
+                    bio = "Helping you achieve your fitness goals with personalized training and motivation. Whether it’s weight loss, muscle gain, or improving performance—let’s crush it together!",
+                    specialty = "Weightloss",
+                    imageUrls = listOf("https://i0.wp.com/ironorrfitness.com/wp-content/uploads/2023/02/weight-loss-Personal-Trainer-San-Diego-1024x693.jpg",
+                        "https://thehomedweller.com/wp-content/uploads/2021/04/Elliptical-5.jpg",
+                        "https://res.cloudinary.com/dvjfemxbz/image/upload/c_scale,f_auto,q_60,w_1000/v1679312077/748d60d7-b155-4bb0-a0e6-32f63824996e_chhvn2.png"),
+                    pricePerHour = 20,
+                    profileImage = "https://img.freepik.com/premium-photo/young-mexican-features-man-personal-trainer-with-arms-crossed-smiling-gym_641878-382.jpg",
+                    email = "trainer2@trainer.com"
+                )
+            )
+            backupTrainerPreferences.saveTrainers(trainers)
+            backupTrainerPreferences.trainersFlow.collect { trainersList ->
+                // Handle the retrieved list of trainers
+                Log.d("Trainers fetched from DataStore: ", "$trainersList")
+            }
+        }
+
     }
 }
 

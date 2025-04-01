@@ -26,36 +26,17 @@ class SearchFormFragment : Fragment() {
         else{
             val i = Intent(requireContext(), ListTrainersActivity::class.java)
             i.putExtra("postcode", binding.locationInput.text.toString())
-            i.putExtra("distance", binding.distanceSpinner.selectedItem.toString())
-            i.putExtra("speciality", binding.specialitySpinner.selectedItem.toString())
-            i.putExtra("maxPrice", binding.maxPriceSpinner.selectedItem.toString())
-            i.putExtra("minPrice", binding.minPriceSpinner.selectedItem.toString())
             startActivity(i)
         }
     }
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?) : View {
-            binding = FragmentSearchFormBinding.inflate(inflater, container, false)
-        val distanceItems = resources.getStringArray(R.array.distance_spinner_items).toList()
-        val specialityItems = resources.getStringArray(R.array.speciality_spinner_items).toList()
-        val maxPriceItems = resources.getStringArray(R.array.max_price_spinner_items).toList()
-        val minPriceItems = resources.getStringArray(R.array.min_price_spinner_items).toList()
-
-        val distanceAdapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_dropdown_item, distanceItems)
-        val specialityAdapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_dropdown_item, specialityItems)
-        val maxPriceAdapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_dropdown_item, maxPriceItems)
-        val minPriceAdapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_dropdown_item, minPriceItems)
-
-        binding.distanceSpinner.adapter = distanceAdapter
-        binding.specialitySpinner.adapter = specialityAdapter
-        binding.maxPriceSpinner.adapter = maxPriceAdapter
-        binding.minPriceSpinner.adapter = minPriceAdapter
+        binding = FragmentSearchFormBinding.inflate(inflater, container, false)
 
         postcodeFocusListener()
-        minPriceSelectionListener()
-        maxPriceFocusListener()
+
         binding.submitSearchFilter.setOnClickListener(onClickSearchTrainers)
-            return binding.root
-        }
+        return binding.root
+    }
     private fun postcodeFocusListener(){
         binding.locationInput.setOnFocusChangeListener{_, focused ->
             if(!focused){
@@ -73,54 +54,54 @@ class SearchFormFragment : Fragment() {
         }
         return null
     }
-    private fun minPriceSelectionListener(){
-        binding.minPriceSpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(
-                parent: AdapterView<*>?,
-                view: View?,
-                position: Int,
-                id: Long
-            ) {
-                validPrice()
-            }
-
-            override fun onNothingSelected(parent: AdapterView<*>?) {
-
-            }
-        }
-    }
-    private fun maxPriceFocusListener(){
-        binding.maxPriceSpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(
-                parent: AdapterView<*>?,
-                view: View?,
-                position: Int,
-                id: Long
-            ) {
-                validPrice()
-            }
-            override fun onNothingSelected(parent: AdapterView<*>?) {
-            }
-        }
-    }
-
-    private fun validPrice(){
-        Log.d("Debug", "access validPrice fun")
-        val selectedMinPrice = binding.minPriceSpinner.selectedItem.toString()
-        val selectedMaxPrice = binding.maxPriceSpinner.selectedItem.toString()
-        var cleanSelectedMinPrice = 0
-        var cleanSelectedMaxPrice = 0
-        if(selectedMaxPrice != "No max"){
-            cleanSelectedMaxPrice = selectedMaxPrice.replace("[^0-9]".toRegex(), "").toInt()
-        }
-        if(selectedMinPrice != "No min"){
-            cleanSelectedMinPrice = selectedMinPrice.replace("[^0-9]".toRegex(), "").toInt()
-        }
-        if(cleanSelectedMinPrice != 0 && cleanSelectedMaxPrice !=0){
-            if(cleanSelectedMinPrice > cleanSelectedMaxPrice){
-                binding.minPriceSpinner.setSelection(cleanSelectedMaxPrice/10)
-                binding.maxPriceSpinner.setSelection(cleanSelectedMinPrice/10)
-            }
-        }
-    }
+//    private fun minPriceSelectionListener(){
+//        binding.minPriceSpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+//            override fun onItemSelected(
+//                parent: AdapterView<*>?,
+//                view: View?,
+//                position: Int,
+//                id: Long
+//            ) {
+//                validPrice()
+//            }
+//
+//            override fun onNothingSelected(parent: AdapterView<*>?) {
+//
+//            }
+//        }
+//    }
+//    private fun maxPriceFocusListener(){
+//        binding.maxPriceSpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+//            override fun onItemSelected(
+//                parent: AdapterView<*>?,
+//                view: View?,
+//                position: Int,
+//                id: Long
+//            ) {
+//                validPrice()
+//            }
+//            override fun onNothingSelected(parent: AdapterView<*>?) {
+//            }
+//        }
+//    }
+//
+//    private fun validPrice(){
+//        Log.d("Debug", "access validPrice fun")
+//        val selectedMinPrice = binding.minPriceSpinner.selectedItem.toString()
+//        val selectedMaxPrice = binding.maxPriceSpinner.selectedItem.toString()
+//        var cleanSelectedMinPrice = 0
+//        var cleanSelectedMaxPrice = 0
+//        if(selectedMaxPrice != "No max"){
+//            cleanSelectedMaxPrice = selectedMaxPrice.replace("[^0-9]".toRegex(), "").toInt()
+//        }
+//        if(selectedMinPrice != "No min"){
+//            cleanSelectedMinPrice = selectedMinPrice.replace("[^0-9]".toRegex(), "").toInt()
+//        }
+//        if(cleanSelectedMinPrice != 0 && cleanSelectedMaxPrice !=0){
+//            if(cleanSelectedMinPrice > cleanSelectedMaxPrice){
+//                binding.minPriceSpinner.setSelection(cleanSelectedMaxPrice/10)
+//                binding.maxPriceSpinner.setSelection(cleanSelectedMinPrice/10)
+//            }
+//        }
+//    }
 }

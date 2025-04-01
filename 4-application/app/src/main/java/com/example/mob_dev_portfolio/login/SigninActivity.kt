@@ -49,6 +49,12 @@ class SigninActivity : AppCompatActivity() {
             val i = Intent(this, SignupActivity::class.java)
             startActivity(i)
         }
+        binding.skipLogin.setOnClickListener{
+            auth.signOut()
+            Log.d("userLogged","${auth.currentUser.toString()}")
+            val i = Intent(this, MainActivity::class.java)
+            startActivity(i)
+        }
     }
 
     private fun navigateToHome(role: String) {

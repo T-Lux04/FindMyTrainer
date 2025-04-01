@@ -1,16 +1,27 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Theme.Mobdevportfolio" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <!-- Primary brand color. -->
-        <item name="colorPrimary">@color/purple_500</item>
-        <item name="colorPrimaryVariant">@color/purple_700</item>
+        <!-- Primary brand color (Accessible Blue) -->
+        <item name="colorPrimary">@color/blue</item>
+        <item name="colorPrimaryVariant">@color/dBlue</item> <!-- Slightly darker blue for contrast -->
         <item name="colorOnPrimary">@color/white</item>
-        <!-- Secondary brand color. -->
-        <item name="colorSecondary">@color/teal_200</item>
-        <item name="colorSecondaryVariant">@color/teal_700</item>
-        <item name="colorOnSecondary">@color/black</item>
-        <!-- Status bar color. -->
+
+        <!-- Secondary brand color (Keeping neutral for accessibility) -->
+        <item name="colorSecondary">@color/Gray</item> <!-- Accessible gray for secondary UI elements -->
+        <item name="colorSecondaryVariant">@color/dGray</item> <!-- Darker gray for slight contrast -->
+        <item name="colorOnSecondary">@color/white</item>
+
+        <!-- Background and Surface Colors -->
+        <item name="android:colorBackground">@color/white</item> <!-- White background for light mode -->
+        <item name="colorSurface">@color/lGray</item> <!-- Light gray for cards & surfaces -->
+        <item name="colorOnSurface">@color/black</item> <!-- Black text for readability -->
+
+        <!-- Status bar color -->
         <item name="android:statusBarColor" tools:targetApi="l">?attr/colorPrimaryVariant</item>
-        <!-- Customize your theme here. -->
+
+        <!-- Text Appearance for Better Readability -->
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColorPrimary">@color/black</item> <!-- Black text for contrast -->
+        <item name="android:textColorSecondary">@color/Gray</item> <!-- Slightly muted gray for less important text -->
     </style>
 </resources>

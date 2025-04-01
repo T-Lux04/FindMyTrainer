@@ -92,8 +92,7 @@
     <string name="sign_in">Sign in</string>
     <string name="skip">Skip</string>
     <string name="skip_message">For the examiner to use dummy user account</string>
-    <string name="client_credentials">For client account Email: client@client.com Password: user</string>
-    <string name="trainer_credentials">Trainer credentials Email: trainer@trainer.com Password: trainer</string>
+    <string name="client_credentials">For client account Email: client@client.com Password: client</string>
     <string name="trainer">Trainer</string>
     <string name="client">Client</string>
     <string name="sign_up">Sign up</string>
@@ -110,4 +109,6 @@
     <string name="gallery_item">Gallery Item</string>
     <string name="price_per_hour">Price per hour: £%d</string>
     <string name="certified_specialist_in">Certified specialist: %s</string>
+    <string name="skip_login">Skip Login</string>
+    <string name="title">Title</string>
 </resources>

@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
+import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -22,7 +23,7 @@ import kotlinx.coroutines.launch
 class ListTrainersActivity : AppCompatActivity() {
     private lateinit var binding: ActivityListTrainersBinding
     private lateinit var trainerAdapter: TrainerAdapter
-    private val trainerRepository = TrainerRepository()
+    private val trainerRepository = TrainerRepository(this)
     private lateinit var trainerPreferences: TrainerPreferences
     private val trainersList = mutableListOf<Trainer>()
     private val filteredList = mutableListOf<Trainer>()
@@ -37,13 +38,10 @@ class ListTrainersActivity : AppCompatActivity() {
 
         // Initialize DataStore
         trainerPreferences = TrainerPreferences(this)
+
         // Fetch trainers from Firebase
-        val user = FirebaseAuth.getInstance().currentUser
-        if (user != null) {
-            fetchTrainers()
-        } else {
-            Log.e("TrainerRepository", "User is not authenticated")
-        }
+        fetchTrainers()
+
         // Setup RecyclerView
         binding.recyclerViewTrainers.layoutManager = LinearLayoutManager(this)
         trainerAdapter = TrainerAdapter(filteredList, savedTrainers, trainerPreferences,
@@ -93,9 +91,23 @@ class ListTrainersActivity : AppCompatActivity() {
         filterBinding.maxPriceSpinner.adapter = maxPriceAdapter
         filterBinding.minPriceSpinner.adapter = minPriceAdapter
 
+        // Apply Validation when a user selects a price
+        filterBinding.minPriceSpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+                validPrice(filterBinding) // Pass binding reference
+            }
+            override fun onNothingSelected(parent: AdapterView<*>?) {}
+        }
+
+        filterBinding.maxPriceSpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+                validPrice(filterBinding) // Pass binding reference
+            }
+            override fun onNothingSelected(parent: AdapterView<*>?) {}
+        }
+
         filterBinding.submitSearchFilter.setOnClickListener {
             applyFilters(
-                location = filterBinding.locationInput.text.toString(),
                 distance = filterBinding.distanceSpinner.selectedItem.toString().replace("[^0-9]".toRegex(), ""),
                 speciality = filterBinding.specialitySpinner.selectedItem.toString(),
                 minPrice = filterBinding.minPriceSpinner.selectedItem.toString().replace("[^0-9]".toRegex(), ""),
@@ -104,6 +116,39 @@ class ListTrainersActivity : AppCompatActivity() {
             alertDialog.dismiss()
         }
     }
+    private fun validPrice(filterBinding: FilterPopupBinding) {
+        Log.d("Debug", "Access validPrice function")
+
+        val selectedMinPrice = filterBinding.minPriceSpinner.selectedItem.toString()
+        val selectedMaxPrice = filterBinding.maxPriceSpinner.selectedItem.toString()
+
+        var cleanSelectedMinPrice = 0
+        var cleanSelectedMaxPrice = Int.MAX_VALUE // Default to highest possible
+
+        // Convert selections to integers, ignoring "No min" or "No max"
+        if (selectedMinPrice != "No min") {
+            cleanSelectedMinPrice = selectedMinPrice.replace("[^0-9]".toRegex(), "").toInt()
+        }
+        if (selectedMaxPrice != "No max") {
+            cleanSelectedMaxPrice = selectedMaxPrice.replace("[^0-9]".toRegex(), "").toInt()
+        }
+
+        // Validation: Ensure Min Price is not greater than Max Price
+        if (cleanSelectedMinPrice > cleanSelectedMaxPrice) {
+            Log.d("Debug", "Min price is greater than max price, resetting selection")
+
+            // Find correct index in the spinner
+            val minPriceIndex = (filterBinding.minPriceSpinner.adapter as ArrayAdapter<String>)
+                .getPosition(selectedMaxPrice)
+            val maxPriceIndex = (filterBinding.maxPriceSpinner.adapter as ArrayAdapter<String>)
+                .getPosition(selectedMinPrice)
+
+            // Update UI safely
+            filterBinding.minPriceSpinner.setSelection(minPriceIndex)
+            filterBinding.maxPriceSpinner.setSelection(maxPriceIndex)
+        }
+    }
+
 
     private fun applyFilters(location: String = "", distance: String, speciality: String, minPrice: String, maxPrice: String) {
         filteredList.clear()

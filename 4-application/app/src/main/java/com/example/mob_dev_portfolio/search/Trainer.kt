@@ -3,8 +3,10 @@ package com.example.mob_dev_portfolio.search
 import android.os.Parcelable
 import com.google.firebase.firestore.DocumentSnapshot
 import kotlinx.parcelize.Parcelize
+import kotlinx.serialization.Serializable
 
 @Parcelize
+@Serializable
 data class Trainer(
     val id: String = "",
     val name: String = "",
