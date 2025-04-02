@@ -29,6 +29,7 @@ class SavedTrainersFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): View {
         binding = FragmentSavedTrainersBinding.inflate(inflater, container, false)
+        //Instantiate trainerPreference and trainer repository
         trainerPreferences = TrainerPreferences(requireContext())
         trainerRepository = TrainerRepository(requireContext())
 
@@ -51,7 +52,7 @@ class SavedTrainersFragment : Fragment() {
         }
         return binding.root
     }
-
+    //Fetch all trainers
     private fun fetchAllTrainers() {
         lifecycleScope.launch {
             val trainers = trainerRepository.fetchTrainers()
@@ -62,7 +63,7 @@ class SavedTrainersFragment : Fragment() {
             Log.d("allTrainersList", "$allTrainers")
         }
     }
-
+    //Display saved trainers
     private fun filterSavedTrainers() {
         savedTrainersList.clear()
         Log.d("TrainerListName", "$savedTrainers")
@@ -70,10 +71,12 @@ class SavedTrainersFragment : Fragment() {
         Log.d("savedTrainersList", "Fetched trainers: $savedTrainersList")  // Log trainers
 
         lifecycleScope.launch(Dispatchers.Main) {
+            //Display list empty message if Empty
             if (savedTrainersList.isEmpty()) {
                 binding.recyclerViewTrainers.visibility = View.GONE
                 binding.emptyMessage.visibility = View.VISIBLE
             } else {
+                //Display saved trainers
                 binding.recyclerViewTrainers.visibility = View.VISIBLE
                 binding.emptyMessage.visibility = View.GONE
             }

@@ -5,6 +5,8 @@ import com.google.firebase.firestore.DocumentSnapshot
 import kotlinx.parcelize.Parcelize
 import kotlinx.serialization.Serializable
 
+//Set Parcelize annotation to be able to parse object through intents
+//Set Serializable annotation to store object into dataStore for back-up if firebase breaks
 @Parcelize
 @Serializable
 data class Trainer(

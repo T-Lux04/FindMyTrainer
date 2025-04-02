@@ -72,38 +72,11 @@ class SignupActivity : AppCompatActivity() {
             }else if(binding.confirmPasswordContainer.helperText != null){
                 Toast.makeText(this, binding.confirmPasswordContainer.helperText.toString(), Toast.LENGTH_SHORT).show()
             }else{
-                signUpUser(email, password, username, specialty, role, price, postcode)
+                authHelper.signUpUser(this, email, password, username, specialty, role, price, postcode, this)
             }
         }
     }
-    //sign up functionality with firebase auth
-    private fun signUpUser(email: String, password: String, username: String, specialty: String, role: String, price: String, postcode: String ){
-        auth.createUserWithEmailAndPassword(email, password)
-            .addOnCompleteListener(this) { task ->
-                if (task.isSuccessful) {
-                    val userId = auth.currentUser?.uid ?: return@addOnCompleteListener
-                    val user = hashMapOf(
-                        "username" to username,
-                        "specialty" to specialty,
-                        "role" to role.lowercase(),
-                        "price" to price.toLongOrNull(),
-                        "postcode" to postcode
-                    )
-                    db.collection("users").document(userId).set(user)
-                        .addOnSuccessListener {
-                            Log.d("InsertDataDebug", "Success to add")
-                            Toast.makeText(this, "Account created successfully!", Toast.LENGTH_SHORT).show()
-                            finish() // Close the signup screen
-                        }
-                        .addOnFailureListener { e ->
-                            Log.d("InsertDataDebug", "Failed to add")
-                            Toast.makeText(this, "Failed to save user data: ${e.localizedMessage}", Toast.LENGTH_SHORT).show()
-                        }
-                }else {
-                    Toast.makeText(this, "Sign-up failed: ${task.exception?.localizedMessage}", Toast.LENGTH_SHORT).show()
-                }
-            }
-    }
+    //Set helperText for postcode once unfocused
     private fun postcodeFocusListener(){
         binding.postcode.setOnFocusChangeListener{_, focused ->
             if(!focused){
@@ -111,7 +84,7 @@ class SignupActivity : AppCompatActivity() {
             }
         }
     }
-
+    //Checks if postcode is valid
     private fun validPostcode(): String? {
         val postcodeText = binding.postcode.text.toString()
         var cleanPostcodeText = postcodeText.replace("\\s".toRegex(), "")
@@ -121,6 +94,7 @@ class SignupActivity : AppCompatActivity() {
         }
         return null
     }
+    //Set helperText for username when unfocused
     private fun usernameFocusListener(){
         binding.username.setOnFocusChangeListener {_, focused ->
             if(!focused){
@@ -130,7 +104,7 @@ class SignupActivity : AppCompatActivity() {
             }
         }
     }
-
+    //Set helperText for email when unfocused
     private fun emailFocusListener(){
         binding.emailInput.setOnFocusChangeListener{_, focused ->
             if(!focused){
@@ -138,7 +112,7 @@ class SignupActivity : AppCompatActivity() {
             }
         }
     }
-
+    //Checks if email input is valid
     private fun validEmail(): String? {
         val emailText = binding.emailInput.text.toString()
         if(!isValidEmail(emailText)){
@@ -150,6 +124,7 @@ class SignupActivity : AppCompatActivity() {
         return Patterns.EMAIL_ADDRESS.matcher(email).matches()
     }
 
+    //Set helperText for password when unfocused
     private fun passwordFocusListener(){
         binding.passwordInput.setOnFocusChangeListener{_, focused ->
             if(!focused){
@@ -157,6 +132,7 @@ class SignupActivity : AppCompatActivity() {
             }
         }
     }
+    //Set helperText for confirming password when unfocused
     private fun confirmPasswordFocusListener(){
         binding.confirmPassword.setOnFocusChangeListener{_, focused ->
             if(!focused){
@@ -164,6 +140,7 @@ class SignupActivity : AppCompatActivity() {
             }
         }
     }
+    //Checks if passwords match
     private fun passwordMatch(): String?{
         val confirmPassword = binding.confirmPassword.text.toString()
         val password = binding.passwordInput.text.toString()
@@ -172,6 +149,7 @@ class SignupActivity : AppCompatActivity() {
         }
         return null
     }
+    //Checks if password is valid
     private fun validPassword(): String?{
         val passwordText = binding.passwordInput.text.toString()
         val regex = Regex("^(?=.*[A-Z])(?=.*[a-z])(?=.*\\d)(?=.*[@#\$%^&+=!]).{8,}$")
@@ -179,15 +157,5 @@ class SignupActivity : AppCompatActivity() {
             return "Password must be at least 8 characters with uppercase, lowercase, a number and a special character"
         }
         return null
-    }
-
-    private fun navigateToHome(role: String) {
-        val intent = when (role) {
-            "Trainer" -> Intent(this, TrainerActivity::class.java)
-            "client" -> Intent(this, MainActivity::class.java)
-            else -> return
-        }
-        startActivity(intent)
-        finish()
     }
 }

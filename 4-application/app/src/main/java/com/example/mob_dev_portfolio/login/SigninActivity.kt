@@ -49,6 +49,7 @@ class SigninActivity : AppCompatActivity() {
             val i = Intent(this, SignupActivity::class.java)
             startActivity(i)
         }
+        //Skip login if firebase stops working
         binding.skipLogin.setOnClickListener{
             auth.signOut()
             Log.d("userLogged","${auth.currentUser.toString()}")
@@ -56,7 +57,7 @@ class SigninActivity : AppCompatActivity() {
             startActivity(i)
         }
     }
-
+    //Navigate to home activity depending on role
     private fun navigateToHome(role: String) {
         Log.d("AuthDebug", "Navigating to home with role: $role")
         val intent = when (role) {

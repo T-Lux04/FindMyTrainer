@@ -58,6 +58,8 @@ data class Distance(val text: String, val value: Int)
 data class Duration(val text: String, val value: Int)
 
 object MapsRepository {
+
+    // Retrieves the latitude and longitude of the postcode using geocode google api
     suspend fun getLatLngFromPostcode(postcode: String, apiKey: String): Pair<Double, Double>? {
         return try {
             val response = RetrofitClient.geocodingApi.getCoordinates(postcode, apiKey)
@@ -72,6 +74,7 @@ object MapsRepository {
         }
     }
 
+    // Calculates distance between postcodes using the distance matrix api
     suspend fun getDistanceBetweenPostcodes(
         clientPostcode: String, trainerPostcode: String, apiKey: String
     ): String? {

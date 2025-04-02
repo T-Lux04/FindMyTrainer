@@ -1,6 +1,6 @@
 package com.example.mob_dev_portfolio.search
 
-import KeystoreHelper
+import com.example.mob_dev_portfolio.utils.KeystoreHelper
 import TrainerPreferences
 import android.os.Bundle
 import android.util.Log
@@ -16,8 +16,6 @@ import com.example.mob_dev_portfolio.R
 import com.example.mob_dev_portfolio.databinding.ActivityListTrainersBinding
 import com.example.mob_dev_portfolio.databinding.FilterPopupBinding
 import com.example.mob_dev_portfolio.utils.MapsRepository
-import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.launch
 
 class ListTrainersActivity : AppCompatActivity() {
@@ -56,13 +54,11 @@ class ListTrainersActivity : AppCompatActivity() {
                 trainerAdapter.updateSavedTrainers(savedTrainers)
             }
         }
-
-
-
         // Set filter button click listener
         binding.filterButton.setOnClickListener { showFilterPopup() }
     }
 
+    //Set filter popup using AlertDialog API
     private fun showFilterPopup() {
         val dialogBuilder = AlertDialog.Builder(this)
         val filterBinding = FilterPopupBinding.inflate(LayoutInflater.from(this))
@@ -91,14 +87,14 @@ class ListTrainersActivity : AppCompatActivity() {
         filterBinding.maxPriceSpinner.adapter = maxPriceAdapter
         filterBinding.minPriceSpinner.adapter = minPriceAdapter
 
-        // Apply Validation when a user selects a price
+        // Apply Validation when a user selects a min price
         filterBinding.minPriceSpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
                 validPrice(filterBinding) // Pass binding reference
             }
             override fun onNothingSelected(parent: AdapterView<*>?) {}
         }
-
+        // Apply Validation when a user selects a max price
         filterBinding.maxPriceSpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
                 validPrice(filterBinding) // Pass binding reference
@@ -106,6 +102,7 @@ class ListTrainersActivity : AppCompatActivity() {
             override fun onNothingSelected(parent: AdapterView<*>?) {}
         }
 
+        //Binding submit filter button with an onClickListener
         filterBinding.submitSearchFilter.setOnClickListener {
             applyFilters(
                 distance = filterBinding.distanceSpinner.selectedItem.toString().replace("[^0-9]".toRegex(), ""),
@@ -116,6 +113,7 @@ class ListTrainersActivity : AppCompatActivity() {
             alertDialog.dismiss()
         }
     }
+    //Checks if price is valid
     private fun validPrice(filterBinding: FilterPopupBinding) {
         Log.d("Debug", "Access validPrice function")
 
@@ -143,20 +141,20 @@ class ListTrainersActivity : AppCompatActivity() {
             val maxPriceIndex = (filterBinding.maxPriceSpinner.adapter as ArrayAdapter<String>)
                 .getPosition(selectedMinPrice)
 
-            // Update UI safely
+            // Update UI
             filterBinding.minPriceSpinner.setSelection(minPriceIndex)
             filterBinding.maxPriceSpinner.setSelection(maxPriceIndex)
         }
     }
 
-
+    //Apply filter when submit button is selected
     private fun applyFilters(location: String = "", distance: String, speciality: String, minPrice: String, maxPrice: String) {
         filteredList.clear()
         filteredList.addAll(trainersList)
         Log.d("distance", "$distance")
         Log.d("distance1", "$filteredList")
 
-
+        //Check if a filter has been selected and if so filters the list accordingly
         if (location.isNotEmpty()) {
             filteredList.retainAll { it.location.contains(location, ignoreCase = true) }
         }
@@ -179,6 +177,7 @@ class ListTrainersActivity : AppCompatActivity() {
             val max = maxPrice.toIntOrNull() ?: Int.MAX_VALUE
             filteredList.removeAll { it.pricePerHour > max }
         }
+        //Checks lists and displays the list accordingly
         runOnUiThread {
             if (filteredList.isEmpty()) {
                 binding.recyclerViewTrainers.visibility = View.GONE
@@ -187,17 +186,19 @@ class ListTrainersActivity : AppCompatActivity() {
                 binding.recyclerViewTrainers.visibility = View.VISIBLE
                 binding.emptyMessage.visibility = View.GONE
             }
-
+            //Notify trainer adapter if change in data
             trainerAdapter.notifyDataSetChanged()
         }
     }
 
+    //Fetch trainers
     private fun fetchTrainers() {
         // Fetch trainers asynchronously using coroutine
         lifecycleScope.launch {
             val trainers = trainerRepository.fetchTrainers()
             trainersList.clear()
             trainersList.addAll(trainers)
+            //Retrieve API key from Keystore for security
             val apiKey = KeystoreHelper.retrieveApiKey(this@ListTrainersActivity) ?: ""
             Log.d("API_Test", "$apiKey")
             val clientPostcode = intent.getStringExtra("postcode") ?: ""

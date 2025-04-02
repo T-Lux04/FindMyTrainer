@@ -111,4 +111,5 @@
     <string name="certified_specialist_in">Certified specialist: %s</string>
     <string name="skip_login">Skip Login</string>
     <string name="title">Title</string>
+    <string name="saved">Saved</string>
 </resources>

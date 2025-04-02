@@ -11,6 +11,7 @@ import com.example.mob_dev_portfolio.search.SearchFormFragment
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 
+// Home activity for trainers that login
 class TrainerActivity : AppCompatActivity() {
     private lateinit var binding: ActivityTrainerBinding
     private lateinit var authHelper: AuthHelper

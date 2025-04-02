@@ -17,7 +17,7 @@ import com.example.mob_dev_portfolio.databinding.FragmentSearchFormBinding
 class SearchFormFragment : Fragment() {
 
     private lateinit var binding: FragmentSearchFormBinding
-
+    //Set search button to trigger intent if helperTexts are null
     private val onClickSearchTrainers = View.OnClickListener {
         binding.locationInput.clearFocus()
         if(binding.locationContainer.helperText != null) {
@@ -31,12 +31,14 @@ class SearchFormFragment : Fragment() {
     }
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?) : View {
         binding = FragmentSearchFormBinding.inflate(inflater, container, false)
-
+        //Calls postcode Focus Listener
         postcodeFocusListener()
-
+        //Sets onClickListener
         binding.submitSearchFilter.setOnClickListener(onClickSearchTrainers)
         return binding.root
     }
+
+    //Sets helperText for postcode once unfocused
     private fun postcodeFocusListener(){
         binding.locationInput.setOnFocusChangeListener{_, focused ->
             if(!focused){
@@ -44,7 +46,7 @@ class SearchFormFragment : Fragment() {
             }
         }
     }
-
+    //Checks if postcode is valid and sets helperText according
     private fun validPostcode(): String? {
         val postcodeText = binding.locationInput.text.toString()
         var cleanPostcodeText = postcodeText.replace("\\s".toRegex(), "")
@@ -54,54 +56,4 @@ class SearchFormFragment : Fragment() {
         }
         return null
     }
-//    private fun minPriceSelectionListener(){
-//        binding.minPriceSpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-//            override fun onItemSelected(
-//                parent: AdapterView<*>?,
-//                view: View?,
-//                position: Int,
-//                id: Long
-//            ) {
-//                validPrice()
-//            }
-//
-//            override fun onNothingSelected(parent: AdapterView<*>?) {
-//
-//            }
-//        }
-//    }
-//    private fun maxPriceFocusListener(){
-//        binding.maxPriceSpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-//            override fun onItemSelected(
-//                parent: AdapterView<*>?,
-//                view: View?,
-//                position: Int,
-//                id: Long
-//            ) {
-//                validPrice()
-//            }
-//            override fun onNothingSelected(parent: AdapterView<*>?) {
-//            }
-//        }
-//    }
-//
-//    private fun validPrice(){
-//        Log.d("Debug", "access validPrice fun")
-//        val selectedMinPrice = binding.minPriceSpinner.selectedItem.toString()
-//        val selectedMaxPrice = binding.maxPriceSpinner.selectedItem.toString()
-//        var cleanSelectedMinPrice = 0
-//        var cleanSelectedMaxPrice = 0
-//        if(selectedMaxPrice != "No max"){
-//            cleanSelectedMaxPrice = selectedMaxPrice.replace("[^0-9]".toRegex(), "").toInt()
-//        }
-//        if(selectedMinPrice != "No min"){
-//            cleanSelectedMinPrice = selectedMinPrice.replace("[^0-9]".toRegex(), "").toInt()
-//        }
-//        if(cleanSelectedMinPrice != 0 && cleanSelectedMaxPrice !=0){
-//            if(cleanSelectedMinPrice > cleanSelectedMaxPrice){
-//                binding.minPriceSpinner.setSelection(cleanSelectedMaxPrice/10)
-//                binding.maxPriceSpinner.setSelection(cleanSelectedMinPrice/10)
-//            }
-//        }
-//    }
 }

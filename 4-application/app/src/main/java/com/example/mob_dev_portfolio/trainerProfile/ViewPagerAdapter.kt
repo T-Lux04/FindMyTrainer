@@ -4,12 +4,13 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.example.mob_dev_portfolio.databinding.ItemPagerBinding
 
+//Adapter for ViewPager to display trainers images for advertisement
 class ViewPagerAdapter(private val imageUrls: List<String>) :
     RecyclerView.Adapter<ViewPagerAdapter.ViewHolder>() {
-
     inner class ViewHolder(private val binding: ItemPagerBinding) :
         RecyclerView.ViewHolder(binding.root) {
         fun bind(imageUrl: String) {
+            // Display images in imagePagerItem layout
             Glide.with(binding.root.context)
                 .load(imageUrl)
                 .into(binding.imagePagerItem)

@@ -35,10 +35,9 @@ class TrainerAdapter(
 
     override fun getItemCount() = trainers.size
 
-    // Update savedTrainers list and refresh UI when DataStore changes
+    // Update savedTrainers list and refresh UI when Data changes
     fun updateSavedTrainers(newSavedTrainers: Set<String>) {
         savedTrainers = newSavedTrainers
-        // Ensure this is done on the main thread
         CoroutineScope(Dispatchers.Main).launch {
             notifyDataSetChanged() // Refresh the entire list
         }
@@ -52,19 +51,23 @@ class TrainerAdapter(
             // Ensure the image is cleared first
             Glide.with(binding.imgProfile.context)
                 .clear(binding.imgProfile)
-
+            //Set profileImage if not empty and crop image to be circular
             if(trainer.profileImage.isNotEmpty()){
                 Glide.with(binding.imgProfile.context)
                     .load(trainer.profileImage)
                     .circleCrop()// URL or path of the image
                     .into(binding.imgProfile)
             }else{
+                //If empty set profile picture as a placeholder
                 binding.imgProfile.setImageResource(R.drawable.placeholder)
             }
-
+            //Display trainers name
             binding.txtName.text = trainer.name
+            //Display trainers speciality
             binding.txtSpecialties.text = trainer.specialty
+            //Display trainers price per hour
             binding.txtPrice.text = context.getString(R.string.hour, trainer.pricePerHour)
+            //Display distance if distance is valid
             if(trainer.distance == -1.0){
                 binding.txtDistance.text = ""
             }else {

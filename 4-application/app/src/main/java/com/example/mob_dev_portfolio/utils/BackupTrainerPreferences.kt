@@ -19,7 +19,7 @@ class BackupTrainerPreferences(private val context: Context) {
         val TRAINER_LIST_KEY = stringPreferencesKey("trainer_list") // Store JSON
     }
 
-    // Save Trainers List (as JSON String)
+    // Save Trainers List as JSON String
     suspend fun saveTrainers(trainers: List<Trainer>) {
         val jsonString = Json.encodeToString(ListSerializer(Trainer.serializer()), trainers) // Convert list to JSON
         context.backupDataStore.edit { preferences ->

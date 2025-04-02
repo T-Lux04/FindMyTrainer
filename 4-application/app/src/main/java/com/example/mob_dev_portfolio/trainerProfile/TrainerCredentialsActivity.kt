@@ -41,7 +41,7 @@ class TrainerCredentialsActivity : AppCompatActivity() {
             // Ensure the image is cleared first
             Glide.with(binding.imgTrainerProfile.context)
                 .clear(binding.imgTrainerProfile)
-
+            // Set profile image
             if(trainer.profileImage.isNotEmpty()){
                 Glide.with(binding.imgTrainerProfile.context)
                     .load(trainer.profileImage)

@@ -1,6 +1,8 @@
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.util.Log
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContentProviderCompat.requireContext
 import androidx.core.content.ContextCompat.startActivity
@@ -11,25 +13,31 @@ import com.google.firebase.firestore.FirebaseFirestore
 
 class AuthHelper(private val auth: FirebaseAuth, private val db: FirebaseFirestore) {
 
-    // Sign Up Function (with Role)
-    fun signUp(email: String, password: String, role: String, onResult: (Boolean, String) -> Unit) {
+    // Sign Up Function
+    fun signUpUser(context: Context, email: String, password: String, username: String, specialty: String, role: String, price: String, postcode: String, activity: Activity ){
         auth.createUserWithEmailAndPassword(email, password)
             .addOnCompleteListener { task ->
                 if (task.isSuccessful) {
                     val userId = auth.currentUser?.uid ?: return@addOnCompleteListener
-                    val userData = hashMapOf(
-                        "email" to email,
-                        "role" to role
+                    val user = hashMapOf(
+                        "username" to username,
+                        "specialty" to specialty,
+                        "role" to role,
+                        "price" to price.toLongOrNull(),
+                        "postcode" to postcode
                     )
-                    db.collection("users").document(userId).set(userData)
+                    db.collection("users").document(userId).set(user)
                         .addOnSuccessListener {
-                            onResult(true, "Account created as $role!")
+                            Log.d("InsertDataDebug", "Success to add")
+                            Toast.makeText(context, "Account created successfully!", Toast.LENGTH_SHORT).show()
+                            activity.finish() // Close the signup screen
                         }
                         .addOnFailureListener { e ->
-                            onResult(false, "Error saving role: ${e.localizedMessage}")
+                            Log.d("InsertDataDebug", "Failed to add")
+                            Toast.makeText(context, "Failed to save user data: ${e.localizedMessage}", Toast.LENGTH_SHORT).show()
                         }
-                } else {
-                    onResult(false, "Sign-up failed: ${task.exception?.localizedMessage}")
+                }else {
+                    Toast.makeText(context, "Sign-up failed: ${task.exception?.localizedMessage}", Toast.LENGTH_SHORT).show()
                 }
             }
     }
@@ -53,12 +61,12 @@ class AuthHelper(private val auth: FirebaseAuth, private val db: FirebaseFiresto
                 }
             }
     }
+    //Function to logout and remove back stack
     fun logout(context: Context) {
         auth.signOut()  // Sign out from Firebase
-        val intent = Intent(context, SigninActivity::class.java)  // Use context passed as parameter
+        val intent = Intent(context, SigninActivity::class.java)
         intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-        context.startActivity(intent)  // Use context to start the activity
-
+        context.startActivity(intent)
         (context as? Activity)?.finish()  // Ensure the current activity is closed
     }
 

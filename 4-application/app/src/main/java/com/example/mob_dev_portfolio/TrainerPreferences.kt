@@ -7,6 +7,7 @@ import kotlinx.coroutines.flow.map
 
 private val Context.dataStore by preferencesDataStore("trainer_prefs")
 
+// Datastore for saved trainers
 class TrainerPreferences(context: Context) {
     private val dataStore = context.dataStore
 

@@ -2,13 +2,12 @@ package com.example.mob_dev_portfolio
 
 import AuthHelper
 import BackupTrainerPreferences
-import KeystoreHelper
+import com.example.mob_dev_portfolio.utils.KeystoreHelper
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.util.Log
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
-import backupDataStore
 import com.example.mob_dev_portfolio.databinding.ActivityMainBinding
 import com.example.mob_dev_portfolio.home.HomeFragment
 import com.example.mob_dev_portfolio.savedTrainers.SavedTrainersFragment
@@ -32,7 +31,7 @@ class MainActivity : AppCompatActivity() {
         setContentView(view)
 
         authHelper = AuthHelper(auth, db)
-
+        // Set apiUrl in android keystore
         val apiUrl = KeystoreHelper.retrieveApiKey(this)
         if (apiUrl == null) {
             KeystoreHelper.storeApiKey(this, "AIzaSyBCd2SoL-EqDDeRSKkQ7_EZ7N-3g1G6X2k")
@@ -45,20 +44,22 @@ class MainActivity : AppCompatActivity() {
         // Set up BottomNavigationView
         binding.bottomNavigation.setOnItemSelectedListener { item ->
             when (item.itemId) {
+                // Set fragment to home
                 R.id.nav_home -> {
                     setFragment(HomeFragment())
                     true
                 }
-
+                // Set fragment to search
                 R.id.nav_search -> {
                     setFragment(SearchFormFragment())
                     true
                 }
-
+                // Set fragment to saved trainers
                 R.id.nav_saved -> {
                     setFragment(SavedTrainersFragment())
                     true
                 }
+                //Logout button
                 R.id.nav_logout ->{
                     authHelper.logout(this)
                     true
@@ -79,6 +80,7 @@ class MainActivity : AppCompatActivity() {
             .replace(binding.fragmentContainerView.id, fragment)
             .commit()
     }
+    // Set up backup data if firebase breaks
     private fun initialiseBackupData(){
         lifecycleScope.launch{
             val trainers = listOf(
@@ -120,17 +122,27 @@ class MainActivity : AppCompatActivity() {
                     pricePerHour = 20,
                     profileImage = "https://img.freepik.com/premium-photo/young-mexican-features-man-personal-trainer-with-arms-crossed-smiling-gym_641878-382.jpg",
                     email = "trainer2@trainer.com"
+                ),
+                Trainer(
+                    id = "4",
+                    name = "George Bush",
+                    location = "SA459RS",
+                    bio = "Helping you achieve your fitness goals with personalized training and motivation. Whether it’s weight loss, muscle gain, or improving performance—let’s crush it together!",
+                    specialty = "Weightloss",
+                    imageUrls = listOf("https://i0.wp.com/ironorrfitness.com/wp-content/uploads/2023/02/weight-loss-Personal-Trainer-San-Diego-1024x693.jpg",
+                        "https://thehomedweller.com/wp-content/uploads/2021/04/Elliptical-5.jpg",
+                        "https://res.cloudinary.com/dvjfemxbz/image/upload/c_scale,f_auto,q_60,w_1000/v1679312077/748d60d7-b155-4bb0-a0e6-32f63824996e_chhvn2.png"),
+                    pricePerHour = 80,
+                    profileImage = "https://img.freepik.com/premium-photo/young-mexican-features-man-personal-trainer-with-arms-crossed-smiling-gym_641878-382.jpg",
+                    email = "trainer4@trainer.com"
                 )
+
             )
             backupTrainerPreferences.saveTrainers(trainers)
-            backupTrainerPreferences.trainersFlow.collect { trainersList ->
-                // Handle the retrieved list of trainers
-                Log.d("Trainers fetched from DataStore: ", "$trainersList")
-            }
         }
-
     }
 }
+
 
 
 

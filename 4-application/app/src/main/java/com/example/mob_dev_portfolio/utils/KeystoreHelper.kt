@@ -1,3 +1,5 @@
+package com.example.mob_dev_portfolio.utils
+
 import android.content.Context
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
@@ -13,6 +15,7 @@ object KeystoreHelper {
     private const val ANDROID_KEYSTORE = "AndroidKeyStore"
     private const val KEY_ALIAS = "MySecureAPIKey"
 
+    // Encrypts and stores an API key securely using Android's Keystore
     fun storeApiKey(context: Context, apiKey: String) {
         val keyStore = KeyStore.getInstance(ANDROID_KEYSTORE).apply { load(null) }
 
@@ -33,7 +36,7 @@ object KeystoreHelper {
             .putString("api_key_iv", iv)
             .apply()
     }
-
+    //Generates a new AES secret key and stores it securely in android keystore
     private fun generateSecretKey() {
         val keyGenerator = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, ANDROID_KEYSTORE)
         val keyGenParameterSpec = KeyGenParameterSpec.Builder(
@@ -48,12 +51,13 @@ object KeystoreHelper {
         keyGenerator.init(keyGenParameterSpec)
         keyGenerator.generateKey()
     }
-
+    // Retrieves the AES secret key from the android keystore
     private fun getSecretKey(): SecretKey {
         val keyStore = KeyStore.getInstance(ANDROID_KEYSTORE).apply { load(null) }
         return keyStore.getKey(KEY_ALIAS, null) as SecretKey
     }
 
+    //Retrieves and decrypts the stored API key
     fun retrieveApiKey(context: Context): String? {
         val sharedPreferences = context.getSharedPreferences("secure_prefs", Context.MODE_PRIVATE)
         val encryptedString = sharedPreferences.getString("api_key", null) ?: return null
