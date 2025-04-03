@@ -155,10 +155,6 @@ class ListTrainersActivity : AppCompatActivity() {
         Log.d("distance1", "$filteredList")
 
         //Check if a filter has been selected and if so filters the list accordingly
-        if (location.isNotEmpty()) {
-            filteredList.retainAll { it.location.contains(location, ignoreCase = true) }
-        }
-
         if (distance != "National") {
             val maxDistance = distance.toIntOrNull() ?: Int.MAX_VALUE
             filteredList.removeAll { it.distance > maxDistance }
@@ -190,7 +186,6 @@ class ListTrainersActivity : AppCompatActivity() {
             trainerAdapter.notifyDataSetChanged()
         }
     }
-
     //Fetch trainers
     private fun fetchTrainers() {
         // Fetch trainers asynchronously using coroutine
