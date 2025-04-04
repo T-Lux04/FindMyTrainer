@@ -26,6 +26,11 @@ class ListTrainersActivity : AppCompatActivity() {
     private val trainersList = mutableListOf<Trainer>()
     private val filteredList = mutableListOf<Trainer>()
     private var savedTrainers = setOf<String>()
+    private var selectedDistance: String = "National"
+    private var selectedSpecialty: String = "Not selected"
+    private var selectedMinPrice: String = "No min"
+    private var selectedMaxPrice: String = "No max"
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -87,6 +92,13 @@ class ListTrainersActivity : AppCompatActivity() {
         filterBinding.maxPriceSpinner.adapter = maxPriceAdapter
         filterBinding.minPriceSpinner.adapter = minPriceAdapter
 
+        // Restore previously selected values
+        filterBinding.distanceSpinner.setSelection(distanceItems.indexOf(selectedDistance))
+        filterBinding.specialitySpinner.setSelection(specialityItems.indexOf(selectedSpecialty))
+        filterBinding.minPriceSpinner.setSelection(minPriceItems.indexOf(selectedMinPrice))
+        filterBinding.maxPriceSpinner.setSelection(maxPriceItems.indexOf(selectedMaxPrice))
+
+
         // Apply Validation when a user selects a min price
         filterBinding.minPriceSpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
@@ -103,13 +115,52 @@ class ListTrainersActivity : AppCompatActivity() {
         }
 
         //Binding submit filter button with an onClickListener
+//        filterBinding.submitSearchFilter.setOnClickListener {
+//            applyFilters(
+//                distance = filterBinding.distanceSpinner.selectedItem.toString().replace("[^0-9]".toRegex(), ""),
+//                speciality = filterBinding.specialitySpinner.selectedItem.toString(),
+//                minPrice = filterBinding.minPriceSpinner.selectedItem.toString().replace("[^0-9]".toRegex(), ""),
+//                maxPrice = filterBinding.maxPriceSpinner.selectedItem.toString().replace("[^0-9]".toRegex(), "")
+//            )
+//            alertDialog.dismiss()
+//        }
         filterBinding.submitSearchFilter.setOnClickListener {
+            // Save selected values
+            selectedDistance = filterBinding.distanceSpinner.selectedItem.toString()
+            selectedSpecialty = filterBinding.specialitySpinner.selectedItem.toString()
+            selectedMinPrice = filterBinding.minPriceSpinner.selectedItem.toString()
+            selectedMaxPrice = filterBinding.maxPriceSpinner.selectedItem.toString()
+
+            // Apply filters
             applyFilters(
-                distance = filterBinding.distanceSpinner.selectedItem.toString().replace("[^0-9]".toRegex(), ""),
-                speciality = filterBinding.specialitySpinner.selectedItem.toString(),
-                minPrice = filterBinding.minPriceSpinner.selectedItem.toString().replace("[^0-9]".toRegex(), ""),
-                maxPrice = filterBinding.maxPriceSpinner.selectedItem.toString().replace("[^0-9]".toRegex(), "")
+                distance = selectedDistance.replace("[^0-9]".toRegex(), ""),
+                speciality = selectedSpecialty,
+                minPrice = selectedMinPrice.replace("[^0-9]".toRegex(), ""),
+                maxPrice = selectedMaxPrice.replace("[^0-9]".toRegex(), "")
             )
+            alertDialog.dismiss()
+        }
+        filterBinding.resetFilterButton.setOnClickListener {
+            // Reset stored selections to defaults
+            selectedDistance = "National"
+            selectedSpecialty = "Not selected"
+            selectedMinPrice = "No min"
+            selectedMaxPrice = "No max"
+
+            // Reset spinners to default positions
+            filterBinding.distanceSpinner.setSelection(0)
+            filterBinding.specialitySpinner.setSelection(0)
+            filterBinding.minPriceSpinner.setSelection(0)
+            filterBinding.maxPriceSpinner.setSelection(0)
+
+            // Also clear filters and show all trainers again
+            filteredList.clear()
+            filteredList.addAll(trainersList)
+            trainerAdapter.notifyDataSetChanged()
+
+            binding.recyclerViewTrainers.visibility = View.VISIBLE
+            binding.emptyMessage.visibility = View.GONE
+
             alertDialog.dismiss()
         }
     }

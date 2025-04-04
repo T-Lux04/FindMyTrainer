@@ -65,5 +65,13 @@
         android:text="Apply Filters"
         app:layout_constraintTop_toBottomOf="@+id/max_price_spinner"
         android:layout_marginTop="16dp"/>
+    <Button
+        android:id="@+id/resetFilterButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/reset"
+        android:layout_marginTop="8dp"
+        app:layout_constraintTop_toBottomOf="@id/submit_search_filter"/>
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>
