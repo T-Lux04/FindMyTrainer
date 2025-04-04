@@ -115,15 +115,6 @@ class ListTrainersActivity : AppCompatActivity() {
         }
 
         //Binding submit filter button with an onClickListener
-//        filterBinding.submitSearchFilter.setOnClickListener {
-//            applyFilters(
-//                distance = filterBinding.distanceSpinner.selectedItem.toString().replace("[^0-9]".toRegex(), ""),
-//                speciality = filterBinding.specialitySpinner.selectedItem.toString(),
-//                minPrice = filterBinding.minPriceSpinner.selectedItem.toString().replace("[^0-9]".toRegex(), ""),
-//                maxPrice = filterBinding.maxPriceSpinner.selectedItem.toString().replace("[^0-9]".toRegex(), "")
-//            )
-//            alertDialog.dismiss()
-//        }
         filterBinding.submitSearchFilter.setOnClickListener {
             // Save selected values
             selectedDistance = filterBinding.distanceSpinner.selectedItem.toString()
@@ -153,7 +144,7 @@ class ListTrainersActivity : AppCompatActivity() {
             filterBinding.minPriceSpinner.setSelection(0)
             filterBinding.maxPriceSpinner.setSelection(0)
 
-            // Also clear filters and show all trainers again
+            //Clear filters and show all trainers again
             filteredList.clear()
             filteredList.addAll(trainersList)
             trainerAdapter.notifyDataSetChanged()
