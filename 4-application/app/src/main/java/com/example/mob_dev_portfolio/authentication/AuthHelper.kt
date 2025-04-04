@@ -27,7 +27,7 @@ class AuthHelper(private val auth: FirebaseAuth, private val db: FirebaseFiresto
                     val userId = auth.currentUser?.uid ?: return@addOnCompleteListener
 
                     // Base user data for all users
-                    val user = hashMapOf(
+                    val user = mutableMapOf<String, Any>(
                         "username" to username,
                         "email" to email,
                         "role" to role
@@ -36,7 +36,7 @@ class AuthHelper(private val auth: FirebaseAuth, private val db: FirebaseFiresto
                     // Add extra fields for trainers
                     if (role == "Trainer") {
                         user["specialty"] = specialty ?: ""
-                        user["price"] = price.toString()
+                        user["price"] = price?.toLongOrNull() ?: 0L  // ✅ Ensures price is stored as a Long
                         user["postcode"] = postcode ?: ""
                     }
 

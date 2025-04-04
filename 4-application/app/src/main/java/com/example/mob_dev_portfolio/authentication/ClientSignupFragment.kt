@@ -10,7 +10,6 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import com.example.mob_dev_portfolio.databinding.FragmentSignupClientBinding
-import com.example.mob_dev_portfolio.databinding.FragmentSignupTrainerBinding
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 
@@ -25,21 +24,24 @@ class ClientSignupFragment : Fragment() {
         binding = FragmentSignupClientBinding.inflate(inflater, container, false)
 
         authHelper = AuthHelper(auth, db)
+        //Set focus listeners
         emailFocusListener()
         passwordFocusListener()
         confirmPasswordFocusListener()
         usernameFocusListener()
         binding.signupButton.setOnClickListener {
+            //Retrieve inputs from textInputs
             Log.d("SignUpDebug", "Signup button clicked!")
             val email = binding.emailInput.text.toString().trim()
             val password = binding.passwordInput.text.toString().trim()
             val username = binding.username.text.toString().trim()
+            //Unfocused containers to activate validation before submission
             binding.emailContainer.clearFocus()
             binding.usernameContainer.clearFocus()
             binding.passwordContainer.clearFocus()
             binding.confirmPasswordContainer.clearFocus()
 
-
+            //Check if there is a helperText
             if(binding.emailContainer.helperText != null){
                 Toast.makeText(requireContext(), binding.emailContainer.helperText.toString(), Toast.LENGTH_SHORT).show()
             }else if(binding.usernameContainer.helperText != null){

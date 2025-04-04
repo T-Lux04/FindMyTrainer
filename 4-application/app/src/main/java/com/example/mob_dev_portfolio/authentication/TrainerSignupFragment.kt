@@ -9,11 +9,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ArrayAdapter
-import android.widget.RadioButton
 import android.widget.Toast
 import androidx.fragment.app.Fragment
-import com.example.mob_dev_portfolio.databinding.ActivitySignupBinding
-import com.example.mob_dev_portfolio.databinding.FragmentSearchFormBinding
 import com.example.mob_dev_portfolio.databinding.FragmentSignupTrainerBinding
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
@@ -87,7 +84,7 @@ class TrainerSignupFragment : Fragment(){
     //Checks if postcode is valid
     private fun validPostcode(): String? {
         val postcodeText = binding.postcode.text.toString()
-        var cleanPostcodeText = postcodeText.replace("\\s".toRegex(), "")
+        val cleanPostcodeText = postcodeText.replace("\\s".toRegex(), "")
         val regex = Regex("^([Gg][Ii][Rr] 0[Aa]{2})|((([A-Za-z][0-9]{1,2})|(([A-Za-z][A-Ha-hJ-Yj-y][0-9]{1,2})|(([AZa-z][0-9][A-Za-z])|([A-Za-z][A-Ha-hJ-Yj-y][0-9]?[A-Za-z]))))[0-9][A-Za-z]{2})\$")
         if(!regex.matches(cleanPostcodeText)){
             return "Invalid UK Postcode"
