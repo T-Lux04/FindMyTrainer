@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_client"
+        android:icon="@drawable/placeholder"
+        android:title="@string/client" />
+
+    <item
+        android:id="@+id/nav_trainer"
+        android:icon="@drawable/weight_icon"
+        android:title="@string/trainer"/>
+</menu>

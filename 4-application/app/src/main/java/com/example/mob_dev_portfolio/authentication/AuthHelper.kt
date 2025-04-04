@@ -3,25 +3,43 @@ import android.content.Context
 import android.content.Intent
 import android.util.Log
 import android.widget.Toast
-import com.example.mob_dev_portfolio.login.SigninActivity
+import com.example.mob_dev_portfolio.authentication.SigninActivity
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 
 class AuthHelper(private val auth: FirebaseAuth, private val db: FirebaseFirestore) {
 
     // Sign Up Function
-    fun signUpUser(context: Context, email: String, password: String, username: String, specialty: String, role: String, price: String, postcode: String, activity: Activity ){
+    fun signUpUser(
+        context: Context,
+        email: String,
+        password: String,
+        username: String,
+        role: String, // Determines if user is a trainer or client
+        specialty: String? = null,
+        price: String? = null,
+        postcode: String? = null,
+        activity: Activity
+    ) {
         auth.createUserWithEmailAndPassword(email, password)
             .addOnCompleteListener { task ->
                 if (task.isSuccessful) {
                     val userId = auth.currentUser?.uid ?: return@addOnCompleteListener
+
+                    // Base user data for all users
                     val user = hashMapOf(
                         "username" to username,
-                        "specialty" to specialty,
-                        "role" to role,
-                        "price" to price.toLongOrNull(),
-                        "postcode" to postcode
+                        "email" to email,
+                        "role" to role
                     )
+
+                    // Add extra fields for trainers
+                    if (role == "Trainer") {
+                        user["specialty"] = specialty ?: ""
+                        user["price"] = price.toString()
+                        user["postcode"] = postcode ?: ""
+                    }
+
                     db.collection("users").document(userId).set(user)
                         .addOnSuccessListener {
                             Log.d("InsertDataDebug", "Success to add")
@@ -32,11 +50,12 @@ class AuthHelper(private val auth: FirebaseAuth, private val db: FirebaseFiresto
                             Log.d("InsertDataDebug", "Failed to add")
                             Toast.makeText(context, "Failed to save user data: ${e.localizedMessage}", Toast.LENGTH_SHORT).show()
                         }
-                }else {
+                } else {
                     Toast.makeText(context, "Sign-up failed: ${task.exception?.localizedMessage}", Toast.LENGTH_SHORT).show()
                 }
             }
     }
+
 
     // Login Function (Fetch User Role)
     fun login(email: String, password: String, onResult: (Boolean, String, String?) -> Unit) {

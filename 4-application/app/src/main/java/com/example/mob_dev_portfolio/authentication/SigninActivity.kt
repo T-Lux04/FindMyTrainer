@@ -1,17 +1,12 @@
-package com.example.mob_dev_portfolio.login
+package com.example.mob_dev_portfolio.authentication
 
 import AuthHelper
 import android.content.Intent
 import android.os.Bundle
-import android.text.TextUtils
 import android.util.Log
 import android.widget.Toast
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import com.example.mob_dev_portfolio.MainActivity
-import com.example.mob_dev_portfolio.R
 import com.example.mob_dev_portfolio.TrainerActivity
 import com.example.mob_dev_portfolio.databinding.ActivitySigninBinding
 import com.google.firebase.auth.FirebaseAuth
@@ -35,11 +30,15 @@ class SigninActivity : AppCompatActivity() {
             val email = binding.emailInput.text.toString().trim()
             val password = binding.passwordInput.text.toString().trim()
 
-            authHelper.login(email, password) { success, message, role ->
-                Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
-                Log.d("AuthDebug", "Success: $success, Role: $role") // Debugging
-                if (success && role != null) {
-                    navigateToHome(role)
+            if(email.isEmpty() || password.isEmpty()){
+                Toast.makeText(this, "Enter both an email and password", Toast.LENGTH_SHORT).show()
+            }else {
+                authHelper.login(email, password) { success, message, role ->
+                    Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+                    Log.d("AuthDebug", "Success: $success, Role: $role") // Debugging
+                    if (success && role != null) {
+                        navigateToHome(role)
+                    }
                 }
             }
         }
@@ -62,7 +61,7 @@ class SigninActivity : AppCompatActivity() {
         Log.d("AuthDebug", "Navigating to home with role: $role")
         val intent = when (role) {
             "Trainer" -> Intent(this, TrainerActivity::class.java)
-            "client" -> Intent(this, MainActivity::class.java)
+            "Client" -> Intent(this, MainActivity::class.java)
             else -> {
                 Log.d("RoleDebug", "Invalid role: $role")
 

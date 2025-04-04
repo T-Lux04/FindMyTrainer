@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:id="@+id/fragment_home">
@@ -13,7 +14,6 @@
         android:gravity="center"
         android:text="@string/welcome_message"
         android:textSize="40sp"
-        android:textColor="@color/black"
         app:layout_constraintTop_toTopOf="parent"/>
 
     <TextView
@@ -23,30 +23,29 @@
         android:layout_marginHorizontal="40dp"
         android:text="@string/welcome_message_1"
         android:layout_marginTop="32dp"
-        android:textColor="@color/black"
         app:layout_constraintTop_toBottomOf="@id/welcomeText"
         android:gravity="center"/>
 
     <TextView
+        android:id="@+id/welcomeMessage2"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:id="@+id/welcomeMessage2"
         android:layout_marginHorizontal="40dp"
-        android:text="@string/welcome_message_2"
         android:layout_marginTop="32dp"
-        android:textColor="@color/black"
-        app:layout_constraintTop_toBottomOf="@id/welcomeMessage1"
-        android:gravity="center"/>
+        android:gravity="center"
+        android:text="@string/welcome_message_2"
+        app:layout_constraintTop_toBottomOf="@+id/viewPager"
+        tools:layout_editor_absoluteX="40dp" />
 
     <androidx.viewpager2.widget.ViewPager2
         android:id="@+id/viewPager"
         android:layout_width="match_parent"
-        android:backgroundTint="@color/blue"
         android:layout_height="200dp"
-        android:layout_marginTop="32dp"
-        android:layout_marginBottom="150dp"
         android:layout_marginHorizontal="16dp"
-        app:layout_constraintTop_toBottomOf="@id/welcomeMessage2"
-        app:layoutManager="androidx.viewpager2.widget.ViewPager2" />
+        android:layout_marginTop="40dp"
+        android:backgroundTint="@color/blue"
+        app:layoutManager="androidx.viewpager2.widget.ViewPager2"
+        app:layout_constraintTop_toBottomOf="@+id/welcomeMessage1"
+        tools:layout_editor_absoluteX="16dp" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

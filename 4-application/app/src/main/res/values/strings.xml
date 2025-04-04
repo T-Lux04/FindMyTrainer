@@ -115,4 +115,5 @@
     <string name="welcome_user">Welcome %1$s!</string>
     <string name="welcome_message_2">Enjoy discounts and offers from our top sponsors to enhance your health and training!</string>
     <string name="find_trainers">Find Trainers</string>
+    <string name="fitness_banner">fitness banner</string>
 </resources>

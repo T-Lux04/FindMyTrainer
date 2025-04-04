@@ -8,24 +8,27 @@
     tools:context=".search.SearchFormFragment">
 
     <ImageView
+        android:id="@+id/banner"
         android:layout_width="match_parent"
-        android:layout_height="200dp"
+        android:layout_height="250dp"
+        android:layout_marginTop="24dp"
+        android:contentDescription="@string/fitness_banner"
         android:scaleType="centerCrop"
         android:src="@drawable/fitness_banner"
-        app:layout_constraintTop_toTopOf="parent"/>
+        app:layout_constraintTop_toBottomOf="@id/submit_search_filter" />
 
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/locationContainer"
         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        app:helperText="@string/required"
         android:layout_marginHorizontal="40dp"
+        android:layout_marginTop="40dp"
+        app:helperText="@string/required"
         app:helperTextTextColor="@android:color/holo_red_dark"
-        app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent">
+        app:layout_constraintTop_toTopOf="parent">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/locationInput"
@@ -59,18 +62,5 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/locationContainer" />
-
-
-<!--    <Button-->
-<!--        android:id="@+id/submit_search_filter"-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:layout_marginHorizontal="40dp"-->
-<!--        android:layout_marginTop="20dp"-->
-<!--        android:drawableLeft="@drawable/search_icon"-->
-<!--        android:text="Find Trainers"-->
-<!--        app:layout_constraintEnd_toEndOf="parent"-->
-<!--        app:layout_constraintStart_toStartOf="parent"-->
-<!--        app:layout_constraintTop_toBottomOf="@+id/locationContainer" />-->
 
 </androidx.constraintlayout.widget.ConstraintLayout>

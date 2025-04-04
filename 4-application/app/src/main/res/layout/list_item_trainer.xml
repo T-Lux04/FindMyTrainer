@@ -12,8 +12,7 @@
         android:id="@+id/trainerCredentials"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="16dp"
-        android:background="@color/white">
+        android:padding="16dp">
 
         <!-- Profile Picture -->
         <ImageView
@@ -50,8 +49,7 @@
             android:layout_marginStart="16dp"
             android:text="Bob1"
             android:textStyle="bold"
-            android:textSize="18sp"
-            android:textColor="@color/black" />
+            android:textSize="18sp"/>
 
         <!-- Specialties -->
         <TextView
@@ -62,8 +60,7 @@
             android:layout_toEndOf="@id/imgProfile"
             android:layout_marginStart="16dp"
             android:text="Senior"
-            android:textSize="14sp"
-            android:textColor="@color/black" />
+            android:textSize="14sp"/>
 
         <!-- Rating -->
         <TextView
@@ -75,7 +72,6 @@
             android:text="4.5 ⭐"
             android:layout_below="@id/saveButton"
             android:textSize="14sp"
-            android:textColor="@color/black"
             android:textStyle="bold" />
 
         <!-- Distance -->
@@ -85,8 +81,7 @@
             android:layout_height="wrap_content"
             android:layout_alignEnd="@id/txtRating"
             android:layout_below="@id/txtRating"
-            android:textSize="12sp"
-            android:textColor="@color/black" />
+            android:textSize="12sp" />
         <ImageView
             android:id="@+id/saveButton"
             android:layout_width="40dp"
