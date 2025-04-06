@@ -8,7 +8,7 @@ Student ID: `23062718`
 User Management:
 - Users must be able to sign up as either a Trainer or Client using email/password.
 - Users must be able to log in and log out securely.
-- Trainers must be able to specify their specialties, experience, location and pricing when signing up.
+- Trainers must be able to specify their email, specialty, location and pricing when signing up.
 
 Trainer Search & Filtering:
 - Clients must be able to filter for Trainers by location, specialty, experience, and pricing.
@@ -26,17 +26,19 @@ Advetisement:
 Performance & Reliability:
 - The app must support real-time database for accurate information.
 - The search feature must return results within 2 seconds for optimal user experience.
-- The filter feature must update the list/recycleView with 1 second for optimal user experience.
+- The filter feature must update the list/recycleView within 1 second for optimal user experience.
 
 Usability & Accessibility:
 - The app must follow a Cohesive Design layout for an intuitive UI.
-- The app must be fully accessible, including fonts, images, color-scheme and themes.
+- The app must be fully accessible, including fonts, images, color-scheme and themes in accordance of the (WCAG) 2.2 AA guilde lines.
 - Forms (e.g., sign-up, log-in) must have real-time validation to prevent errors.
-- Users should remain signed in after logging in, even after ending the app to increase the user experience. 
+- Users should remain signed in after logging in, even after ending the app, to increase the user experience. 
 
 Scalability & Maintainability:
 - The system must be scalable, allowing future features like video consultations, chat system and booking system.
-- The backend must use a modular architecture for easy maintenance and updates.
+- The backend must use a feature-based modularized architecture with MVVM architectual patterns for easy maintenance and updates.
 
-
-_Complete the information above and then enumerate your functional and non-functional requirements below. You can delete this line.__
+Security:
+- Users must be able to login securely to protect personal information.
+- User passwords must be atleast 8 characters, include lower and upper-case, numbers and special characters for maximum password security.
+- Passwords should be stored securely using strong encryption.
