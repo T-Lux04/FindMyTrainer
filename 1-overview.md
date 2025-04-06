@@ -3,12 +3,12 @@
 
 Student ID: `c23062718`
 
-FindMyTrainer aims to connect motivated clients to professional trainers simplistically and cost-effectively.
+FindMyTrainer aims to connect motivated clients with professional trainers,simply and cost-effectively.
 
-The motivation to build this app can be attributed to the financial struggle that many personal trainers face today due to a lack of clients, high marketing prices, and gym rent. Similarly, clients face the uncertainty of receiving a good trainer after investing a lot of money.
+The motivation for this app is rooted in the challenges clients face when booking personal trainers, including financial uncertainty, and encountering unqualified or unsuitable professionals.
 
-By signing up and uploading your location, specialities, and experience as a trainer, you will be part of a promising new platform to advertise your skill sets. Potential clients can then open the app and utilize filters, ratings and reviews to identify the best-suited trainer for them.
+After launching the app, users face a login screen where they can sign in as a client or trainer, sign up, or continue as a guest. Once logged in as a client, users are redirected to a personalised homepage providing promotions from sponsors and a welcome message, ensuring the app remains free by supporting itself through advertising.
 
-Once the client has decided on their trainer or has further inquiries; a direct messaging system will be available for flawless communication to answer questions or schedule appointments.
+To provide easy navigation to the search feature, a bottom navigation will be put in place. Users can search for trainers based on location and filter for price, distance, and specialisation, ensuring users can quickly discover trainers best suited to their needs. When a trainer is selected you will be greeted with their profile, the trainer's profile includes images, a bio, and direct email access for enquiries.
 
-FindMyTrainer will benefit both parties in numerous ways including free publicity, reassurance, cost-effectiveness, and simplicity for clients and trainers to find each other.
+Finally, to provide the client with an informed, confident choice. Users can save their favourite trainers to revisit. These saved profiles remain available across sessions, empowering clients to explore more options over time and not rush into a decision.
