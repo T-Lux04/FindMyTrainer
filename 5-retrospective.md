@@ -7,7 +7,7 @@ Within the time frame, I achieved almost all my goals with functional features a
 
 Starting this project, my understanding of threads and concurrent behavior was limited. Subsequently, during the development phase, I encountered many RunTimeExceptions due to updating the UI on a background thread. To adapt to this obstacle, I referred to Android Developer Documentation (2024) to increase my knowledge and tackle these challenges, a common occurrence when facing a problem.
 
-One thing I'd do differently would be to implement the UI using Jetpack-Compose, due to its declarative UI, Less boilerplate code, and better performance, which simplifies and reduces code to accomplish identical results. Jetpack-Compose also provides a modern, simple, responsive, consistent UI to increase the user experience. Although there's a steep learning curve for Jetpack-Compose, Android Developer Tutorials/Documentation provides substantial educational content (2025).
+One thing I'd do differently would be to implement the UI using Jetpack-Compose, due to its declarative UI, Less boilerplate code, and better performance, which simplifies and reduces code to accomplish identical results. Jetpack-Compose also provides a modern, responsive, and consistent UI to increase the user experience. Although there's a steep learning curve for Jetpack-Compose, Android Developer Tutorials/Documentation provides substantial educational content (2025).
 
 With more time, I'd implement a rating feature for clients to rate trainers, to enhance the transparency when searching for a trainer. Other features I'd include are: A real-time chat system, A booking system, and a calendar feature to view upcoming bookings.
 
