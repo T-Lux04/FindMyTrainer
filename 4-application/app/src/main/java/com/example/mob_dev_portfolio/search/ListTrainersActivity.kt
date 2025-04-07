@@ -16,6 +16,8 @@ import com.example.mob_dev_portfolio.R
 import com.example.mob_dev_portfolio.databinding.ActivityListTrainersBinding
 import com.example.mob_dev_portfolio.databinding.FilterPopupBinding
 import com.example.mob_dev_portfolio.utils.MapsRepository
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.launch
 
 class ListTrainersActivity : AppCompatActivity() {
@@ -230,6 +232,11 @@ class ListTrainersActivity : AppCompatActivity() {
     }
     //Fetch trainers
     private fun fetchTrainers() {
+        // Show the loading spinner
+        binding.loadingSpinner.visibility = View.VISIBLE
+        binding.recyclerViewTrainers.visibility = View.GONE
+        binding.emptyMessage.visibility = View.GONE
+
         // Fetch trainers asynchronously using coroutine
         lifecycleScope.launch {
             val trainers = trainerRepository.fetchTrainers()
@@ -241,15 +248,32 @@ class ListTrainersActivity : AppCompatActivity() {
             val clientPostcode = intent.getStringExtra("postcode") ?: ""
 
             // Compute distances for each trainer before filtering
-            trainersList.forEach { trainer ->
-                val distanceStr = MapsRepository.getDistanceBetweenPostcodes(clientPostcode, trainer.location, apiKey) ?: "9999 km"
-                Log.d("dis", "$distanceStr")
-
-                trainer.distance = distanceStr.replace("[^0-9.]".toRegex(), "").toDoubleOrNull() ?: Double.MAX_VALUE
+            // Make distance calls concurrently
+            val distanceJobs = trainersList.map { trainer ->
+                async {
+                    val distanceStr = MapsRepository.getDistanceBetweenPostcodes(clientPostcode, trainer.location, apiKey) ?: "9999 km"
+                    trainer.distance = distanceStr.replace("[^0-9.]".toRegex(), "").toDoubleOrNull() ?: Double.MAX_VALUE
+                    trainer
+                }
             }
+
+            // Wait for all distances to be calculated
+            val trainersWithDistance = distanceJobs.awaitAll()
             filteredList.clear()
-            filteredList.addAll(trainers)
+            filteredList.addAll(trainersWithDistance)
             trainerAdapter.notifyDataSetChanged()
+
+            // Hide spinner when done
+            binding.loadingSpinner.visibility = View.GONE
+
+            // Show message if empty, else show list
+            if (filteredList.isEmpty()) {
+                binding.recyclerViewTrainers.visibility = View.GONE
+                binding.emptyMessage.visibility = View.VISIBLE
+            } else {
+                binding.recyclerViewTrainers.visibility = View.VISIBLE
+                binding.emptyMessage.visibility = View.GONE
+            }
         }
     }
 }
