@@ -20,6 +20,7 @@ class BrandDealsAdapter(
             // Load image using Glide
             Glide.with(context)
                 .load(deal.imageUrl)
+                .fitCenter()
                 .into(binding.brandItem)
 
             // Set click listener to open webpage
