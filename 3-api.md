@@ -3,9 +3,6 @@
 
 Student ID: `23062718`
 
-_Complete the information above and then write your 300-word API description here. You can delete this line.__
-
-
 To authenticate and store user information, Firebase Authentication, and Firestore were chosen for their seamless integration and real-time capabilities. While alternatives like Auth0 or AWS-Cognito offer broader flexibility, they often require a more complex setup Firebase provides. Similarly, Firestore's querying capabilities are limited compared to SQL solutions like Room or SQLite (Camilo 2024), its real-time synchronisation and scalability justify its use because my application requires simple querying at high volumes, for example, querying all trainers in a region, indicating that complex queries of joining tables/documents isn't necessary.
 
 For storing saved trainers, I chose DataStore, a modern and threadsafe replacement for SharedPreferences. Although SharedPreferences is simpler, it lacks asynchronous support and scalability (Dimitrov 2024), Room was considered, but felt excessive for the simple key-value needs of storing saved trainers.
