@@ -7,7 +7,7 @@ import android.util.Log
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.mob_dev_portfolio.MainActivity
-import com.example.mob_dev_portfolio.TrainerActivity
+import com.example.mob_dev_portfolio.trainer.TrainerActivity
 import com.example.mob_dev_portfolio.databinding.ActivitySigninBinding
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore

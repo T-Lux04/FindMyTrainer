@@ -118,4 +118,8 @@
     <string name="fitness_banner">fitness banner</string>
     <string name="reset">Reset</string>
     <string name="app_logo">App Logo</string>
+    <string name="post">post</string>
+    <string name="delete">Delete</string>
+    <string name="upload_post">Upload Post</string>
+    <string name="profile">Profile</string>
 </resources>

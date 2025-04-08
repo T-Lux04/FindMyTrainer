@@ -1,12 +1,14 @@
 package com.example.mob_dev_portfolio.search
 
 import android.content.Context
+import android.net.Uri
 import android.util.Log
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.preferencesDataStore
 import backupDataStore
 import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.storage.FirebaseStorage
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.tasks.await
 import kotlinx.serialization.json.Json
@@ -76,5 +78,4 @@ class TrainerRepository(private val context: Context) {
             emptyList()
         }
     }
-
 }

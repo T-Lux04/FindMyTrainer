@@ -24,7 +24,7 @@
             android:exported="false"
             android:screenOrientation="portrait"/>
         <activity
-            android:name=".TrainerActivity"
+            android:name=".trainer.TrainerActivity"
             android:exported="false"
             android:screenOrientation="portrait"/>
         <activity android:name=".trainerProfile.TrainerCredentialsActivity"

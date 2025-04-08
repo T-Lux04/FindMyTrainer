@@ -1,13 +1,12 @@
-package com.example.mob_dev_portfolio
+package com.example.mob_dev_portfolio.trainer
 
 import AuthHelper
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
-import com.example.mob_dev_portfolio.databinding.ActivityMainBinding
+import com.example.mob_dev_portfolio.R
 import com.example.mob_dev_portfolio.databinding.ActivityTrainerBinding
 import com.example.mob_dev_portfolio.home.HomeFragment
-import com.example.mob_dev_portfolio.search.SearchFormFragment
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 
@@ -28,11 +27,10 @@ class TrainerActivity : AppCompatActivity() {
         // Set up BottomNavigationView
         binding.bottomNavigation.setOnItemSelectedListener { item ->
             when (item.itemId) {
-                R.id.nav_home -> {
-                    setFragment(HomeFragment())
+                R.id.nav_profile -> {
+                    setFragment(TrainerProfileFragment())
                     true
                 }
-
                 R.id.nav_logout ->{
                     authHelper.logout(this)
                     true
@@ -44,7 +42,7 @@ class TrainerActivity : AppCompatActivity() {
 
         // Set default fragment
         if (savedInstanceState == null) {
-            binding.bottomNavigation.selectedItemId = R.id.nav_home
+            binding.bottomNavigation.selectedItemId = R.id.nav_profile
         }
     }
 
