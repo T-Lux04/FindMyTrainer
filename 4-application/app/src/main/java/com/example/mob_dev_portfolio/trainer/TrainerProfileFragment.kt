@@ -22,6 +22,7 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.example.mob_dev_portfolio.R
 import com.google.firebase.firestore.FieldValue
 
 class TrainerProfileFragment : Fragment() {
@@ -38,6 +39,7 @@ class TrainerProfileFragment : Fragment() {
     private lateinit var profileImagePickerLauncher: ActivityResultLauncher<Intent>
 
     private var isProfileImage: Boolean = false // Flag to distinguish between profile and post image
+    private var isEditingBio = false
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -82,6 +84,37 @@ class TrainerProfileFragment : Fragment() {
             isProfileImage = true // Set flag to indicate profile image change
             openImagePicker()
         }
+        // Setup the onclick listener for editing bio
+        binding.btnEditBio.setOnClickListener {
+            if (!isEditingBio) {
+                // Enter edit mode
+                binding.editBio.setText(binding.trainerBio.text.toString())
+                binding.trainerBio.visibility = View.GONE
+                binding.editBio.visibility = View.VISIBLE
+                binding.btnEditBio.setImageResource(R.drawable.ic_save) // temp save icon
+                isEditingBio = true
+            } else {
+                // Save the new bio to Firestore
+                val newBio = binding.editBio.text.toString().trim()
+                val userId = auth.currentUser?.uid ?: return@setOnClickListener
+
+                db.collection("users").document(userId)
+                    .update("bio", newBio)
+                    .addOnSuccessListener {
+                        binding.trainerBio.text = newBio
+                        binding.trainerBio.visibility = View.VISIBLE
+                        binding.editBio.visibility = View.GONE
+                        binding.btnEditBio.setImageResource(R.drawable.ic_edit) // revert back to edit icon
+                        isEditingBio = false
+                        Toast.makeText(requireContext(), "Bio updated!", Toast.LENGTH_SHORT).show()
+                    }
+                    .addOnFailureListener {
+                        Toast.makeText(requireContext(), "Error updating bio", Toast.LENGTH_SHORT).show()
+                    }
+            }
+        }
+
+
 
         // Setup the button for uploading a post
         binding.btnUploadPost.setOnClickListener {

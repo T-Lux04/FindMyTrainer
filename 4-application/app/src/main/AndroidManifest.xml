@@ -25,7 +25,8 @@
             android:screenOrientation="portrait"/>
         <activity
             android:name=".trainer.TrainerActivity"
-            android:exported="false"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize"
             android:screenOrientation="portrait"/>
         <activity android:name=".trainerProfile.TrainerCredentialsActivity"
             android:exported="false"
