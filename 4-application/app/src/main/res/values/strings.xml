@@ -10,19 +10,24 @@
 
     <string-array name="distance_spinner_items">
         <item>National</item>
-        <item>2 miles</item>
-        <item>5 miles</item>
-        <item>10 miles</item>
-        <item>15 miles</item>
-        <item>30 miles</item>
-        <item>40 miles</item>
-        <item>50 miles</item>
+        <item>2 km</item>
+        <item>5 km</item>
+        <item>10 km</item>
+        <item>15 km</item>
+        <item>30 km</item>
+        <item>40 km</item>
+        <item>50 km</item>
+        <item>60 km</item>
+        <item>70 km</item>
+        <item>80 km</item>
+        <item>90 km</item>
+        <item>100 km</item>
     </string-array>
     <string-array name="speciality_spinner_items">
         <item>Not selected</item>
         <item>Body building</item>
-        <item>Weight loss</item>
-        <item>Senior Fitness</item>
+        <item>Weightloss</item>
+        <item>Senior</item>
         <item>Nutritionist</item>
         <item>Athletic</item>
         <item>Performance</item>
@@ -66,7 +71,6 @@
         <item>£100 p/h</item>
     </string-array>
     <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="chat">Chat</string>
     <string name="search">Search</string>
     <string name="home">Home</string>
@@ -87,8 +91,7 @@
     <string name="sign_in">Sign in</string>
     <string name="skip">Skip</string>
     <string name="skip_message">For the examiner to use dummy user account</string>
-    <string name="client_credentials">For client account Email: client@client.com Password: user</string>
-    <string name="trainer_credentials">Trainer credentials Email: trainer@trainer.com Password: trainer</string>
+    <string name="client_credentials">For client account Email: client@client.com Password: client</string>
     <string name="trainer">Trainer</string>
     <string name="client">Client</string>
     <string name="sign_up">Sign up</string>
@@ -96,4 +99,42 @@
     <string name="username">Enter Username</string>
     <string name="confirm_password">Confirm Password*</string>
     <string name="postcode">Enter postcode</string>
+    <string name="profile_pic">Profile Pic</string>
+    <string name="saved_trainers_not_found">Saved Trainers Not Found</string>
+    <string name="trainers_not_found">Trainers Not Found</string>
+    <string name="distance_unavailable">Distance Unavailable</string>
+    <string name="hour">£%1$d/hour</string>
+    <string name="km_away">%1$s km away</string>
+    <string name="gallery_item">Gallery Item</string>
+    <string name="price_per_hour">Price per hour: £%d</string>
+    <string name="certified_specialist_in">Certified specialist: %s</string>
+    <string name="skip_login">Skip Login</string>
+    <string name="title">Title</string>
+    <string name="saved">Saved</string>
+    <string name="advertisement_image">Advertisement Image</string>
+    <string name="welcome_user">Welcome %1$s!</string>
+    <string name="welcome_message_2">Enjoy discounts and offers from our top sponsors to enhance your health and training!</string>
+    <string name="find_trainers">Find Trainers</string>
+    <string name="fitness_banner">fitness banner</string>
+    <string name="reset">Reset</string>
+    <string name="app_logo">App Logo</string>
+    <string name="post">post</string>
+    <string name="delete">Delete</string>
+    <string name="upload_post">Upload Post</string>
+    <string name="profile">Profile</string>
+    <string name="trainer_name">Trainer Name</string>
+    <string name="trainer_bio_goes_here">Trainer bio goes here</string>
+    <string name="edit_your_bio">Edit your bio</string>
+    <string name="edit_bio">Edit Bio</string>
+    <string name="trainer_specialty">trainer_specialty</string>
+    <string name="_4_5_rating">4.5 ⭐</string>
+    <string name="save_button">Save Button</string>
+    <string name="promotion_image">Promotion Image</string>
+    <string name="distance">Distance</string>
+    <string name="speciality">Speciality</string>
+    <string name="price_range">Price Range</string>
+    <string name="apply_filters">Apply Filters</string>
+    <string name="no_images_found">No images found</string>
+    <string name="email_trainer">Email Trainer</string>
+    <string name="trainer_credentials">For trainer account Email: trainer@trainer.com Password: trainer</string>
 </resources>

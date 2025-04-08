@@ -1,16 +1,27 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Theme.Mobdevportfolio" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <!-- Primary brand color. -->
-        <item name="colorPrimary">@color/purple_200</item>
-        <item name="colorPrimaryVariant">@color/purple_700</item>
-        <item name="colorOnPrimary">@color/black</item>
-        <!-- Secondary brand color. -->
-        <item name="colorSecondary">@color/teal_200</item>
-        <item name="colorSecondaryVariant">@color/teal_200</item>
-        <item name="colorOnSecondary">@color/black</item>
-        <!-- Status bar color. -->
+        <!-- Primary brand color (Accessible Blue for Dark Mode) -->
+        <item name="colorPrimary">@color/pBlue</item> <!-- Lighter blue for better contrast -->
+        <item name="colorPrimaryVariant">@color/dpBlue</item> <!-- Slightly darker variant -->
+        <item name="colorOnPrimary">@color/white</item> <!-- White text/icons on blue -->
+
+        <!-- Secondary brand color -->
+        <item name="colorSecondary">@color/sGray</item> <!-- Lighter gray for contrast -->
+        <item name="colorSecondaryVariant">@color/Gray</item> <!-- Darker gray variant -->
+        <item name="colorOnSecondary">@color/white</item> <!-- White text on secondary colors -->
+
+        <!-- Background and Surface Colors -->
+        <item name="android:colorBackground">@color/dbg</item> <!-- Dark mode background -->
+        <item name="colorSurface">@color/dcs</item> <!-- Dark surface for cards, dialogs -->
+        <item name="colorOnSurface">@color/white</item> <!-- White text for readability -->
+
+        <!-- Status bar color -->
         <item name="android:statusBarColor" tools:targetApi="l">?attr/colorPrimaryVariant</item>
-        <!-- Customize your theme here. -->
+
+        <!-- Text Appearance for Better Readability -->
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColorPrimary">@color/white</item> <!-- White text for contrast -->
+        <item name="android:textColorSecondary">@color/sGray</item> <!-- Light gray for secondary text -->
     </style>
 </resources>

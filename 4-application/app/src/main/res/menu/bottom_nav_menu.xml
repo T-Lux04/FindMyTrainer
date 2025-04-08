@@ -11,9 +11,9 @@
         android:title="@string/search"/>
 
     <item
-        android:id="@+id/nav_chat"
-        android:icon="@drawable/ic_chat"
-        android:title="@string/chat"/>
+        android:id="@+id/nav_saved"
+        android:icon="@drawable/ic_heart_outline"
+        android:title="@string/saved"/>
     <item
         android:id="@+id/nav_logout"
         android:icon="@drawable/logout_icon"

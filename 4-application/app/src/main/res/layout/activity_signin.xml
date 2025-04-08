@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".login.SigninActivity">
+    tools:context=".authentication.SigninActivity">
 
     <ImageView
         android:id="@+id/logo"
@@ -24,13 +24,11 @@
         android:gravity="center"
         android:text="@string/client_credentials"
         app:layout_constraintTop_toBottomOf="@id/logo" />
-
     <TextView
         android:id="@+id/trainerCredentials"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="45dp"
-        android:layout_marginTop="16dp"
         android:gravity="center"
         android:text="@string/trainer_credentials"
         app:layout_constraintTop_toBottomOf="@id/userCredentials" />
@@ -44,7 +42,7 @@
         android:autofillHints=""
         android:hint="@string/email"
         android:inputType="textEmailAddress"
-        app:layout_constraintTop_toBottomOf="@id/trainerCredentials" />
+        app:layout_constraintTop_toBottomOf="@id/userCredentials" />
 
     <EditText
         android:id="@+id/passwordInput"
@@ -56,29 +54,6 @@
         android:hint="@string/password"
         android:inputType="textPassword"
         app:layout_constraintTop_toBottomOf="@id/emailInput" />
-
-<!--    <RadioGroup-->
-<!--        android:id="@+id/radioGroupRole"-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:layout_marginHorizontal="40dp"-->
-<!--        app:layout_constraintTop_toBottomOf="@id/passwordInput"-->
-<!--        android:gravity="start">-->
-
-<!--        <RadioButton-->
-<!--            android:id="@+id/radioTrainer"-->
-<!--            android:layout_width="wrap_content"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:text="@string/trainer"-->
-<!--             />-->
-
-<!--        <RadioButton-->
-<!--            android:id="@+id/radioClient"-->
-<!--            android:layout_width="wrap_content"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:text="@string/client"-->
-<!--            android:checked="true" />-->
-<!--    </RadioGroup>-->
 
     <TextView
         android:id="@+id/sign_up"
@@ -97,7 +72,16 @@
         android:layout_marginHorizontal="40dp"
         android:layout_marginTop="16dp"
         android:text="@string/sign_in"
-        app:layout_constraintTop_toBottomOf="@id/passwordInput" />
+        app:layout_constraintTop_toBottomOf="@id/passwordInput"/>
+
+    <Button
+        android:id="@+id/skipLogin"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="40dp"
+        android:layout_marginTop="50dp"
+        app:layout_constraintTop_toBottomOf="@id/sign_up"
+        android:text="@string/skip_login"/>
 
 
 
