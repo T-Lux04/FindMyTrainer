@@ -39,7 +39,8 @@ class TrainerAdapter(
     fun updateSavedTrainers(newSavedTrainers: Set<String>) {
         savedTrainers = newSavedTrainers
         CoroutineScope(Dispatchers.Main).launch {
-            notifyDataSetChanged() // Refresh the entire list
+            // Refresh the entire list
+            notifyDataSetChanged()
         }
     }
     inner class TrainerViewHolder(

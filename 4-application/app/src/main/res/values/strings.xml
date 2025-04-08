@@ -122,4 +122,19 @@
     <string name="delete">Delete</string>
     <string name="upload_post">Upload Post</string>
     <string name="profile">Profile</string>
+    <string name="trainer_name">Trainer Name</string>
+    <string name="trainer_bio_goes_here">Trainer bio goes here</string>
+    <string name="edit_your_bio">Edit your bio</string>
+    <string name="edit_bio">Edit Bio</string>
+    <string name="trainer_specialty">trainer_specialty</string>
+    <string name="_4_5_rating">4.5 ⭐</string>
+    <string name="save_button">Save Button</string>
+    <string name="promotion_image">Promotion Image</string>
+    <string name="distance">Distance</string>
+    <string name="speciality">Speciality</string>
+    <string name="price_range">Price Range</string>
+    <string name="apply_filters">Apply Filters</string>
+    <string name="no_images_found">No images found</string>
+    <string name="email_trainer">Email Trainer</string>
+    <string name="trainer_credentials">For trainer account Email: trainer@trainer.com Password: trainer</string>
 </resources>

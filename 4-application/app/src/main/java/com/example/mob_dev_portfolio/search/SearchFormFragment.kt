@@ -1,17 +1,12 @@
 package com.example.mob_dev_portfolio.search
 
 import android.content.Intent
-import android.content.Context
 import android.os.Bundle
-import android.util.Log
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.AdapterView
-import android.widget.ArrayAdapter
 import android.widget.Toast
-import com.example.mob_dev_portfolio.R
 import com.example.mob_dev_portfolio.databinding.FragmentSearchFormBinding
 
 class SearchFormFragment : Fragment() {

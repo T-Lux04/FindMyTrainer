@@ -6,7 +6,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
 import com.example.mob_dev_portfolio.R
 import com.example.mob_dev_portfolio.databinding.ActivityTrainerBinding
-import com.example.mob_dev_portfolio.home.HomeFragment
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 
@@ -45,7 +44,7 @@ class TrainerActivity : AppCompatActivity() {
             binding.bottomNavigation.selectedItemId = R.id.nav_profile
         }
     }
-
+    // Function to set the selected fragment
     private fun setFragment(fragment: Fragment) {
         supportFragmentManager.beginTransaction()
             .replace(binding.fragmentContainerView.id, fragment)

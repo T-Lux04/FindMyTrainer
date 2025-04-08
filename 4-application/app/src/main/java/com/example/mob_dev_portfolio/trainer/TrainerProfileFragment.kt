@@ -17,11 +17,8 @@ import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.storage.FirebaseStorage
 import com.google.firebase.storage.StorageReference
 import android.widget.Toast
-import androidx.activity.result.ActivityResultCallback
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import com.example.mob_dev_portfolio.R
 import com.google.firebase.firestore.FieldValue
 
@@ -38,7 +35,9 @@ class TrainerProfileFragment : Fragment() {
     private lateinit var imagePickerLauncher: ActivityResultLauncher<Intent>
     private lateinit var profileImagePickerLauncher: ActivityResultLauncher<Intent>
 
-    private var isProfileImage: Boolean = false // Flag to distinguish between profile and post image
+    // This variable is used to determine if the image being uploaded is a profile image or a post image
+    private var isProfileImage: Boolean = false
+    // This variable is used to determine if the bio is being edited
     private var isEditingBio = false
 
     override fun onCreateView(
@@ -51,7 +50,7 @@ class TrainerProfileFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
+        // Initialize the trainer's profile
         loadTrainerProfile()
 
         // Initialize the image picker launcher for posts
@@ -81,7 +80,7 @@ class TrainerProfileFragment : Fragment() {
 
         // Setup the onclick listener for changing profile image
         binding.profileImage.setOnClickListener {
-            isProfileImage = true // Set flag to indicate profile image change
+            isProfileImage = true
             openImagePicker()
         }
         // Setup the onclick listener for editing bio
@@ -103,7 +102,7 @@ class TrainerProfileFragment : Fragment() {
                     .addOnSuccessListener {
                         binding.trainerBio.text = newBio
                         binding.trainerBio.visibility = View.VISIBLE
-                        binding.editBio.visibility = View.GONE
+                        binding.editBioContainer.visibility = View.GONE
                         binding.btnEditBio.setImageResource(R.drawable.ic_edit) // revert back to edit icon
                         isEditingBio = false
                         Toast.makeText(requireContext(), "Bio updated!", Toast.LENGTH_SHORT).show()
@@ -122,7 +121,7 @@ class TrainerProfileFragment : Fragment() {
             openImagePicker()
         }
     }
-
+    // Function to upload profile image to Firebase Storage
     private fun uploadProfileImageToFirebaseStorage(imageUri: Uri) {
         val userId = auth.currentUser?.uid ?: return
         val storageRef: StorageReference = storage.reference.child("profile_images/$userId.jpg")
@@ -145,6 +144,7 @@ class TrainerProfileFragment : Fragment() {
             }
     }
 
+    // Function to update the profile image URL in Firestore
     private fun updateProfileImageUrl(profileImageUrl: String) {
         val userId = auth.currentUser?.uid ?: return
         val userRef = db.collection("users").document(userId)
@@ -163,7 +163,7 @@ class TrainerProfileFragment : Fragment() {
                 Log.e("TrainerProfileFragment", "Error updating Firestore: ${it.message}")
             }
     }
-
+    // Function to upload post image to Firebase Storage
     private fun uploadPostImage(imageUri: Uri) {
         val userId = auth.currentUser?.uid ?: return
         val storageRef = storage.reference.child("post_images/$userId/${imageUri.lastPathSegment}")
@@ -186,7 +186,7 @@ class TrainerProfileFragment : Fragment() {
                 Log.e("TrainerProfileFragment", "Error uploading post image: ${it.message}")
             }
     }
-
+    // Function to add post image URL to Firestore
     private fun addPostImageUrl(imageUrl: String) {
         val userId = auth.currentUser?.uid ?: return
         val userRef = db.collection("users").document(userId)
@@ -204,16 +204,18 @@ class TrainerProfileFragment : Fragment() {
             }
     }
 
+    // Function to open image picker
     private fun openImagePicker() {
         val intent = Intent(Intent.ACTION_PICK)
         intent.type = "image/*"
+        // open image picker for either profile image or post image
         if (isProfileImage) {
             profileImagePickerLauncher.launch(intent)  // Use the profile image picker
         } else {
             imagePickerLauncher.launch(intent)  // Use the post image picker
         }
     }
-
+    // Function to load trainer profile from Firestore
     private fun loadTrainerProfile() {
         val userId = auth.currentUser?.uid ?: return
         db.collection("users").document(userId).get()
@@ -224,7 +226,7 @@ class TrainerProfileFragment : Fragment() {
 
                 // Fetch image URLs (posts)
                 imageUrls = (document.get("imageUrls") as? List<String>)?.toMutableList() ?: mutableListOf()
-
+                // Populate the UI with trainer's profile data
                 binding.trainerName.text = name
                 binding.trainerBio.text = bio
 
@@ -239,14 +241,14 @@ class TrainerProfileFragment : Fragment() {
                 displayPosts()
             }
     }
-
+    // Function to display posts in ViewPager
     private fun displayPosts() {
         val adapter = ImagePagerAdapter(imageUrls) { imageUrl ->
             showDeleteConfirmationDialog(imageUrl) // Show dialog on long click
         }
         binding.viewPagerPosts.adapter = adapter
     }
-
+    // Function to show delete confirmation dialog
     private fun showDeleteConfirmationDialog(imageUrl: String) {
         AlertDialog.Builder(requireContext())
             .setMessage("Are you sure you want to delete this post?")
@@ -254,7 +256,7 @@ class TrainerProfileFragment : Fragment() {
             .setNegativeButton("No", null)
             .show()
     }
-
+    // Function to delete post image from Firestore and Firebase Storage
     private fun deletePost(imageUrl: String) {
         val userId = auth.currentUser?.uid ?: return
 
@@ -281,7 +283,7 @@ class TrainerProfileFragment : Fragment() {
             }
 
     }
-
+    // Function to destroy the view
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null

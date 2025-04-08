@@ -6,9 +6,11 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.example.mob_dev_portfolio.databinding.ItemImagePagerBinding
 
+// Adapter for ViewPager to display images/posts in a pager
 class ImagePagerAdapter(
     private val imageUrls: List<String>,
-    private val onLongClick: (String) -> Unit // Pass the image URL to handle deletion
+    // Pass the image URL to handle deletion
+    private val onLongClick: (String) -> Unit
 ) : RecyclerView.Adapter<ImagePagerAdapter.ImageViewHolder>() {
 
     inner class ImageViewHolder(val binding: ItemImagePagerBinding) : RecyclerView.ViewHolder(binding.root)

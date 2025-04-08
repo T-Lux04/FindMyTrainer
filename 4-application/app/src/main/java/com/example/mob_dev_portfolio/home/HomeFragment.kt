@@ -5,10 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
-import com.example.mob_dev_portfolio.R
 import com.example.mob_dev_portfolio.databinding.FragmentHomeBinding
-import com.example.mob_dev_portfolio.home.BrandDeal
-import com.example.mob_dev_portfolio.home.BrandDealsAdapter
 import com.google.firebase.auth.FirebaseAuth
 
 class HomeFragment : Fragment() {

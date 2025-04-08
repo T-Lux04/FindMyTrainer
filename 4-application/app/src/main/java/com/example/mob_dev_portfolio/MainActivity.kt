@@ -1,18 +1,17 @@
 package com.example.mob_dev_portfolio
 
 import AuthHelper
-import BackupTrainerPreferences
+import com.example.mob_dev_portfolio.utils.BackupTrainerPreferences
 import com.example.mob_dev_portfolio.utils.KeystoreHelper
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import android.util.Log
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import com.example.mob_dev_portfolio.databinding.ActivityMainBinding
 import com.example.mob_dev_portfolio.home.HomeFragment
 import com.example.mob_dev_portfolio.savedTrainers.SavedTrainersFragment
 import com.example.mob_dev_portfolio.search.SearchFormFragment
-import com.example.mob_dev_portfolio.search.Trainer  // Make sure you're using the correct Trainer class
+import com.example.mob_dev_portfolio.search.Trainer
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import kotlinx.coroutines.launch
@@ -22,7 +21,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var authHelper: AuthHelper
     private lateinit var backupTrainerPreferences: BackupTrainerPreferences
     private val auth: FirebaseAuth by lazy { FirebaseAuth.getInstance() }
-    private val db: FirebaseFirestore by lazy { FirebaseFirestore.getInstance() }  // Make sure db is initialized
+    private val db: FirebaseFirestore by lazy { FirebaseFirestore.getInstance() }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -135,6 +134,50 @@ class MainActivity : AppCompatActivity() {
                     pricePerHour = 80,
                     profileImage = "https://img.freepik.com/premium-photo/young-mexican-features-man-personal-trainer-with-arms-crossed-smiling-gym_641878-382.jpg",
                     email = "trainer4@trainer.com"
+                ),
+                Trainer(
+                    id = "5",
+                    name = "Sophie Bennett",
+                    location = "W1D4EG",
+                    bio = "Certified PT focused on empowering women to feel strong, confident, and unstoppable. From strength training to flexibility—your goals are my mission.",
+                    specialty = "Performance",
+                    imageUrls = listOf(
+                        "https://wallpaperaccess.com/full/2591632.jpg",
+                        "https://www.origym.co.uk/wp-content/uploads/2021/03/Personal-Trainer-Apprenticeships-Explained.webp",
+                        "https://th.bing.com/th/id/OIP.tV8axOaeN0uFEDvBIGSMBgHaE8?w=1200&h=800&rs=1&pid=ImgDetMain"
+                    ),
+                    pricePerHour = 65,
+                    profileImage = "https://images.pexels.com/photos/3768722/pexels-photo-3768722.jpeg?auto=compress&cs=tinysrgb&w=800",
+                    email = "sophie.pt@trainer.com"
+                ),
+                Trainer(
+                    id = "6",
+                    name = "Mark Davis",
+                    location = "LS29JT",
+                    bio = "Ex-military trainer now focused on high-intensity bootcamps, fat shredding, and building mental toughness. Your transformation starts with discipline!",
+                    specialty = "Body building",
+                    imageUrls = listOf(
+                        "https://www.libm.co.uk/wp-content/uploads/2017/09/35-Personal-Trainer-Fitness-Instructor-Course.jpg",
+                        "https://www.nextinsurance.com/wp-content/uploads/2018/04/iStock-619275952.jpg"
+                    ),
+                    pricePerHour = 75,
+                    profileImage = "https://img.freepik.com/premium-photo/personal-trainer-empowerment-journey-fitness-generative-ai_94628-7802.jpg",
+                    email = "mark@bootcampstrong.co.uk"
+                ),
+                Trainer(
+                    id = "7",
+                    name = "Emily Chen",
+                    location = "BS16JZ",
+                    bio = "Functional fitness and athletic expert. I help you move better, feel better, and train pain-free—whether you're recovering from injury or optimizing performance.",
+                    specialty = "Athletic",
+                    imageUrls = listOf(
+                        "https://th.bing.com/th/id/OIP._HdWGZF2lnK-Jj64UT_RywHaDt?w=900&h=451&rs=1&pid=ImgDetMain",
+                        "https://mkl-sitecore102-prod-326360-cdn-endpoint.azureedge.net/~/media/markelcom/brand-refresh/industries/personal-trainer_gettyimages-1346316715_2000x1000.jpg?h=1000&iar=0&w=2000&rev=45e77f2acbcd49bdb450a07afd181208&hash=0C020721EC717AF57768F4F51D914700",
+                        "https://thumbs.dreamstime.com/z/personal-female-coach-showing-correct-form-exercise-to-her-client-personal-female-coach-showing-correct-form-166283730.jpg?w=768"
+                    ),
+                    pricePerHour = 60,
+                    profileImage = "https://img.freepik.com/premium-photo/closeup-portrait-beautiful-woman-personal-trainer-with-radiant-smile-ponytail_928211-15307.jpg",
+                    email = "emily.rehabfit@gmail.com"
                 )
 
             )

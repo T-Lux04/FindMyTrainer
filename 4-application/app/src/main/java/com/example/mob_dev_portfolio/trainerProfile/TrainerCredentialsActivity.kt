@@ -1,7 +1,6 @@
 package com.example.mob_dev_portfolio.trainerProfile
 
 import AuthHelper
-import ViewPagerAdapter
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -51,7 +50,7 @@ class TrainerCredentialsActivity : AppCompatActivity() {
                 binding.imgTrainerProfile.setImageResource(R.drawable.placeholder)
             }
             // Load images into ViewPager2
-            val imageUrls: List<String> = it.imageUrls ?: emptyList()
+            val imageUrls: List<String> = it.imageUrls
             // If there aren't any images display message else display images
             if (imageUrls.isEmpty()) {
                 binding.viewPagerGallery.visibility = android.view.View.GONE

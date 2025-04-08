@@ -39,8 +39,6 @@ class ListTrainersActivity : AppCompatActivity() {
         binding = ActivityListTrainersBinding.inflate(layoutInflater)
         setContentView(binding.root)
         val location = intent.getStringExtra("postcode")
-        Log.d("Debug", "${location.toString()}")
-
         // Initialize DataStore
         trainerPreferences = TrainerPreferences(this)
 
@@ -192,11 +190,9 @@ class ListTrainersActivity : AppCompatActivity() {
     }
 
     //Apply filter when submit button is selected
-    private fun applyFilters(location: String = "", distance: String, speciality: String, minPrice: String, maxPrice: String) {
+    private fun applyFilters(distance: String, speciality: String, minPrice: String, maxPrice: String) {
         filteredList.clear()
         filteredList.addAll(trainersList)
-        Log.d("distance", "$distance")
-        Log.d("distance1", "$filteredList")
 
         //Check if a filter has been selected and if so filters the list accordingly
         if (distance != "National") {
@@ -244,7 +240,6 @@ class ListTrainersActivity : AppCompatActivity() {
             trainersList.addAll(trainers)
             //Retrieve API key from Keystore for security
             val apiKey = KeystoreHelper.retrieveApiKey(this@ListTrainersActivity) ?: ""
-            Log.d("API_Test", "$apiKey")
             val clientPostcode = intent.getStringExtra("postcode") ?: ""
 
             // Compute distances for each trainer before filtering

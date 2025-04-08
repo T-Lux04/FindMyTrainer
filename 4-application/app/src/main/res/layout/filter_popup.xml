@@ -11,7 +11,7 @@
         android:id="@+id/distance_label"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Distance"
+        android:text="@string/distance"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintTop_toTopOf="parent"/>
 
@@ -25,7 +25,7 @@
         android:id="@+id/speciality_label"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Speciality"
+        android:text="@string/speciality"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/distance_spinner"/>
 
@@ -39,7 +39,7 @@
         android:id="@+id/price_label"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Price Range"
+        android:text="@string/price_range"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/speciality_spinner"/>
 
@@ -62,7 +62,7 @@
         android:id="@+id/submit_search_filter"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Apply Filters"
+        android:text="@string/apply_filters"
         app:layout_constraintTop_toBottomOf="@+id/max_price_spinner"
         android:layout_marginTop="16dp"/>
     <Button
