@@ -18,7 +18,7 @@ Trainer Search & Filtering:
 Advetisement:
 - Clients will be able to view promotions and advertisement from different companies.
 - Clients can redirect to the companies website, when selecting the ad, to profit of promotions.
-- Clients can swipe through promotions ad there own pace.
+- Clients can swipe through promotions at there own pace.
 
 
 **Non-Functional Requirements:**
@@ -41,4 +41,4 @@ Scalability & Maintainability:
 Security:
 - Users must be able to login securely to protect personal information.
 - User passwords must be atleast 8 characters, include lower and upper-case, numbers and special characters for maximum password security.
-- Passwords should be stored securely using strong encryption.
+- Passwords should be stored securely using strong encryption e.i. Hashing.
