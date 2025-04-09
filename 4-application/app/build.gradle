@@ -10,6 +10,8 @@ android {
     namespace 'com.example.mob_dev_portfolio'
     compileSdk 35
 
+
+
     defaultConfig {
         applicationId "com.example.mob_dev_portfolio"
         minSdk 26
@@ -65,6 +67,15 @@ dependencies {
     implementation 'com.google.firebase:firebase-firestore-ktx:25.1.2'
     implementation 'com.google.firebase:firebase-storage-ktx:21.0.1'
     testImplementation 'junit:junit:4.13.2'
+
+    testImplementation "org.mockito:mockito-core:5.2.0"
+    testImplementation "org.mockito:mockito-inline:5.2.0"
+    testImplementation "org.mockito.kotlin:mockito-kotlin:5.0.0"
+    testImplementation "org.robolectric:robolectric:4.10"
+    // JUnit for testing
+    testImplementation "junit:junit:4.13.2"
+
+    // Kotlin-specific Mockito support
     androidTestImplementation 'androidx.test.ext:junit:1.2.1'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.6.1'
 }
