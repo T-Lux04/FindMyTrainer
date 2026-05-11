@@ -33,7 +33,7 @@ class MainActivity : AppCompatActivity() {
         // Set apiUrl in android keystore
         val apiUrl = KeystoreHelper.retrieveApiKey(this)
         if (apiUrl == null) {
-            KeystoreHelper.storeApiKey(this, "AIzaSyBCd2SoL-EqDDeRSKkQ7_EZ7N-3g1G6X2k")
+            KeystoreHelper.storeApiKey(this, dotenv["GOOGLE_API_KEY"])
         }
 
         //Adding backup data
